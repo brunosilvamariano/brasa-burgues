@@ -31,6 +31,39 @@ export const products: Product[] = [
     badge: 'Outra pegada',
   },
   {
+    id: 'bacon-cebola',
+    name: 'Bacon & Cebola',
+    category: 'burgers',
+    price: 3590,
+    description:
+      'Smash bovino, cheddar, bacon crocante e cebola caramelizada no brioche tradicional.',
+    image: '/images/products/bacon-cebola.webp',
+    alt: 'Burger de bacon com cheddar e cebola caramelizada no brioche tradicional.',
+    badge: 'Toque agridoce',
+  },
+  {
+    id: 'triplo-47',
+    name: 'Triplo 47',
+    category: 'burgers',
+    price: 4590,
+    description:
+      'Três smash bovinos, cheddar em três camadas, picles e molho da casa no brioche com gergelim.',
+    image: '/images/products/triplo-47.webp',
+    alt: 'Burger com três carnes smash, cheddar e picles.',
+    badge: 'Para muita fome',
+  },
+  {
+    id: 'salada-brasa',
+    name: 'Salada Brasa',
+    category: 'burgers',
+    price: 3390,
+    description:
+      'Smash bovino, cheddar, alface, tomate, cebola roxa e molho de ervas no brioche com gergelim.',
+    image: '/images/products/salada-brasa.webp',
+    alt: 'Burger com carne smash, cheddar, alface, tomate e cebola roxa.',
+    badge: 'Fresco e crocante',
+  },
+  {
     id: 'combo-47',
     name: 'Combo 47',
     category: 'combos',

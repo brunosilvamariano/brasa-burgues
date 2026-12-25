@@ -20,3 +20,6 @@ Ferramenta integrada image_gen. Fotos de produto em fundo carvão, luz lateral q
 
 ## Bebidas em PNG transparente
 Edição pela ferramenta integrada image_gen: remover fundo, mesa e divisórias da prancha de cinco bebidas, preservar embalagens e ordem; clarear sombreamento e bordas para uso em fundo creme; saída com alpha real. Recortes locais em public/images/drinks/*.png, canal alpha validado.
+
+## Burgers adicionais
+Ferramenta integrada image_gen: prancha de três fotografias em fundo carvão e luz quente, burgers inteiros e separados por painéis iguais: bacon e cebola caramelizada com uma carne; triplo smash com cheddar e picles; smash salada com cheddar e vegetais. Sem textos, marcas ou acompanhamentos. Recortes WebP locais em public/images/products/bacon-cebola.webp, triplo-47.webp e salada-brasa.webp.
