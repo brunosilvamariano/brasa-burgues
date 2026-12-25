@@ -1,8 +1,9 @@
 'use client';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useBurgerBuilder } from '../hooks/useBurgerBuilder';
 import { BurgerPreview } from './BurgerPreview';
 import { IngredientPicker } from './IngredientPicker';
+import { products } from '@/data/catalog';
 import { builderSteps, ingredients, extraOrder, BASE_PRICE } from '@/data/ingredients';
 import { burgerPrice, money } from '@/lib/pricing';
 import { useCart } from '@/features/cart/CartProvider';
@@ -12,9 +13,12 @@ import styles from '../styles/BurgerBuilder.module.css';
 export function BurgerBuilder() {
   const model = useBurgerBuilder(),
     { selection, step, setStep, exploded, setExploded, reset } = model;
-  const { addCustom } = useCart();
+  const { addCustom, addProduct } = useCart();
+  const [drinkId, setDrinkId] = useState('');
+  const drinks = products.filter((product) => product.category === 'drinks');
+  const drink = drinks.find((product) => product.id === drinkId);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const price = burgerPrice(selection);
+  const price = burgerPrice(selection) + (drink?.price ?? 0);
   function navigate(index: number) {
     const next = (index + builderSteps.length) % builderSteps.length;
     setStep(next);
@@ -46,7 +50,12 @@ export function BurgerBuilder() {
                 <Icon name="burger" size={17} />
                 {exploded ? 'Juntar camadas' : 'Separar camadas'}
               </button>
-              <button onClick={reset}>
+              <button
+                onClick={() => {
+                  reset();
+                  setDrinkId('');
+                }}
+              >
                 Começar de novo <Icon name="arrow-right" size={15} />
               </button>
             </div>
@@ -117,6 +126,22 @@ export function BurgerBuilder() {
               <IngredientPicker model={model} />
             </div>
             <div className={styles.panelBottom}>
+              <div className={styles.drinkChoice}>
+                <label htmlFor="builder-drink">Vai querer uma bebida?</label>
+                <select
+                  id="builder-drink"
+                  value={drinkId}
+                  onChange={(event) => setDrinkId(event.target.value)}
+                >
+                  <option value="">Sem bebida</option>
+                  {drinks.map((product) => (
+                    <option key={product.id} value={product.id}>
+                      {product.name} (+{money(product.price)})
+                    </option>
+                  ))}
+                </select>
+                <p>A bebida é adicionada como um item separado na sacola.</p>
+              </div>
               {step < 3 ? (
                 <button className={styles.next} onClick={() => navigate(step + 1)}>
                   Próximo: {builderSteps[step + 1]} <Icon name="arrow-right" size={17} />
@@ -128,7 +153,7 @@ export function BurgerBuilder() {
               )}
               <div className={styles.total}>
                 <div>
-                  <span>Seu burger</span>
+                  <span>{drink ? 'Burger + bebida' : 'Seu burger'}</span>
                   <strong aria-live="polite" aria-atomic="true">
                     {money(price)}
                   </strong>
@@ -136,8 +161,11 @@ export function BurgerBuilder() {
                 </div>
                 <button
                   className={`button ${styles.add}`}
-                  onClick={() => addCustom(selection)}
-                  aria-label={`Adicionar seu burger de ${money(price)} à sacola`}
+                  onClick={() => {
+                    addCustom(selection);
+                    if (drink) addProduct(drink.id);
+                  }}
+                  aria-label={`Adicionar ${drink ? 'burger e bebida' : 'seu burger'} de ${money(price)} à sacola`}
                 >
                   <Icon name="shopping-bag" size={19} />
                   <span>Adicionar à sacola</span>

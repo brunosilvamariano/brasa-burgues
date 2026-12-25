@@ -12,7 +12,7 @@ export function About() {
             alt="Uma combinação de hambúrguer clássico, batatas fritas e refrigerante."
             width={1200}
             height={1200}
-            sizes="(max-width:800px) 90vw, 45vw"
+            sizes="(max-width:420px) calc(100vw - 40px), (max-width:800px) 360px, 420px"
           />
           <span className={styles.stamp}>
             BOM DE VER.

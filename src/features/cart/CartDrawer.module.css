@@ -78,7 +78,7 @@
 .itemImage {
   position: relative;
   width: 84px;
-  height: 88px;
+  height: 84px;
   border-radius: 10px;
   overflow: hidden;
   flex-shrink: 0;
@@ -228,7 +228,7 @@
   }
   .itemImage {
     width: 66px;
-    height: 74px;
+    height: 66px;
   }
   .itemBottom {
     flex-wrap: wrap;

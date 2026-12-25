@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { BurgerPreview } from '@/features/burger-builder/components/BurgerPreview';
 import { useCart } from './CartProvider';
 import { whatsappOrderUrl } from '@/lib/whatsapp';
 import { money } from '@/lib/pricing';
@@ -62,7 +63,11 @@ export function CartDrawer() {
               {items.map((item) => (
                 <article className={styles.item} key={item.key}>
                   <div className={styles.itemImage}>
-                    <Image src={item.image} alt="" fill sizes="84px" />
+                    {item.selection ? (
+                      <BurgerPreview selection={item.selection} exploded={false} compact />
+                    ) : (
+                      <Image src={item.image} alt="" fill sizes="84px" />
+                    )}
                   </div>
                   <div className={styles.itemBody}>
                     <div className={styles.itemTitle}>

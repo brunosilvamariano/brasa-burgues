@@ -5,9 +5,11 @@ import styles from '../styles/BurgerPreview.module.css';
 export function BurgerPreview({
   selection,
   exploded,
+  compact = false,
 }: {
   selection: BurgerSelection;
   exploded: boolean;
+  compact?: boolean;
 }) {
   const titleId = useId();
   const layerIds = [
@@ -27,7 +29,7 @@ export function BurgerPreview({
     midpoint = (highest + lowest) / 2,
     scale = Math.min(1, 510 / (lowest - highest));
   return (
-    <div className={styles.preview}>
+    <div className={`${styles.preview} ${compact ? styles.compact : ''}`}>
       <div className={styles.orbit} aria-hidden="true" />
       <span className={styles.corner}>SUA COMBINAÇÃO</span>
       <svg viewBox="0 0 800 700" role="img" aria-labelledby={titleId} className={styles.svg}>
