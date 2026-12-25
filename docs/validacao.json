@@ -1,0 +1,23 @@
+{
+  "status": "aprovado-para-entrega-de-recursos",
+  "checks": {
+    "applicationCodeAbsent": true,
+    "localAssets": true,
+    "svgWithoutRemoteScripts": true,
+    "ingredientsTransparentAndAligned": true,
+    "fontPortugueseAccents": true,
+    "catalogPathsExist": true,
+    "animationFramesExist": true
+  },
+  "counts": {
+    "svg": 55,
+    "png": 25,
+    "webp": 9,
+    "photos": 8,
+    "ingredientLayers": 13,
+    "interfaceIcons": 20,
+    "animationFrames": 12
+  },
+  "problems": [],
+  "scope": "Validação dos arquivos e recursos. Não é teste de um site implementado."
+}

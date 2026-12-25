@@ -1,0 +1,27 @@
+{
+  "name": "brasa-47",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 4180",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 4180",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "format": "prettier --write src tests next.config.ts tsconfig.json package.json",
+    "format:check": "prettier --check src tests next.config.ts tsconfig.json package.json"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2"
+  },
+  "type": "module"
+}

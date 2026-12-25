@@ -1,0 +1,22 @@
+{
+  "format": "svg-frame-sequence",
+  "width": 800,
+  "height": 720,
+  "fps": 12,
+  "loop": false,
+  "reducedMotionFrame": "/animations/burger-assembly/frames/12.svg",
+  "frames": [
+    "/animations/burger-assembly/frames/01.svg",
+    "/animations/burger-assembly/frames/02.svg",
+    "/animations/burger-assembly/frames/03.svg",
+    "/animations/burger-assembly/frames/04.svg",
+    "/animations/burger-assembly/frames/05.svg",
+    "/animations/burger-assembly/frames/06.svg",
+    "/animations/burger-assembly/frames/07.svg",
+    "/animations/burger-assembly/frames/08.svg",
+    "/animations/burger-assembly/frames/09.svg",
+    "/animations/burger-assembly/frames/10.svg",
+    "/animations/burger-assembly/frames/11.svg",
+    "/animations/burger-assembly/frames/12.svg"
+  ]
+}

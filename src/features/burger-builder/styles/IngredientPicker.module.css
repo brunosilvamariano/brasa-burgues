@@ -1,0 +1,146 @@
+.field legend {
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+.hint {
+  font-size: 13px;
+  color: #82715e;
+  margin-top: 6px;
+  margin-bottom: 22px;
+}
+.choices {
+  display: grid;
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  cursor: pointer;
+  padding: 16px 14px;
+  border: 1px solid #ded2bf;
+  border-radius: 12px;
+  min-height: 83px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.choice:hover {
+  border-color: #bbae96;
+}
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--ember);
+  outline-offset: 3px;
+}
+.choice.selected {
+  border-color: #bd542d;
+  background: #f2633209;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.choice img {
+  object-fit: contain;
+  flex-shrink: 0;
+  width: 90px;
+  height: 40px;
+}
+.choice strong,
+.extra strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.choice small,
+.extra small {
+  display: block;
+  font-size: 11px;
+  color: #89765f;
+  margin-top: 4px;
+}
+.radioMark {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid #cabcaa;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.radioMark > span {
+  opacity: 0;
+}
+.selected .radioMark {
+  background: var(--ember);
+  border-color: var(--ember);
+}
+.selected .radioMark > span {
+  opacity: 1;
+}
+.quantityRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.extras {
+  display: grid;
+  gap: 0;
+}
+.extra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ded2bf88;
+}
+.extra > span {
+  flex: 1;
+}
+.extra:last-child {
+  border-bottom: 0;
+}
+.extra img {
+  object-fit: contain;
+  width: 52px;
+  height: 30px;
+}
+.extra strong {
+  font-size: 13px;
+}
+.noSauce {
+  width: 90px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: #a18b72;
+}
+@media (max-width: 600px) {
+  .choice {
+    padding: 14px 10px;
+    gap: 10px;
+  }
+  .choice img,
+  .noSauce {
+    width: 68px;
+  }
+  .choice strong {
+    font-size: 13px;
+  }
+  .extra img {
+    width: 40px;
+  }
+  .extra {
+    gap: 8px;
+  }
+  .field legend {
+    font-size: 20px;
+  }
+}

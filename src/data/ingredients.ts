@@ -1,0 +1,126 @@
+import type { BurgerSelection, Ingredient, Extra } from '../types/catalog.ts';
+export const BASE_PRICE = 1190;
+export const extraOrder: Extra[] = [
+  'cheddar',
+  'bacon',
+  'lettuce',
+  'tomato',
+  'red-onion',
+  'pickles',
+];
+export const ingredients: Record<string, Ingredient> = {
+  'brioche-bottom': {
+    id: 'brioche-bottom',
+    name: 'Base de brioche',
+    image: '/images/ingredients/bread/brioche-bottom.svg',
+    price: 0,
+    max: 1,
+    offset: 0,
+  },
+  'sesame-top': {
+    id: 'sesame-top',
+    name: 'Brioche com gergelim',
+    image: '/images/ingredients/bread/sesame-top.svg',
+    price: 0,
+    max: 1,
+    offset: 90,
+  },
+  'brioche-top': {
+    id: 'brioche-top',
+    name: 'Brioche tradicional',
+    image: '/images/ingredients/bread/brioche-top.svg',
+    price: 0,
+    max: 1,
+    offset: 90,
+  },
+  'smash-beef': {
+    id: 'smash-beef',
+    name: 'Smash bovino',
+    image: '/images/ingredients/protein/smash-beef.svg',
+    price: 1200,
+    max: 2,
+    offset: 44,
+  },
+  'chickpea-patty': {
+    id: 'chickpea-patty',
+    name: 'Grão-de-bico',
+    image: '/images/ingredients/protein/chickpea-patty.svg',
+    price: 1100,
+    max: 2,
+    offset: 48,
+  },
+  cheddar: {
+    id: 'cheddar',
+    name: 'Cheddar',
+    image: '/images/ingredients/cheese/cheddar.svg',
+    price: 350,
+    max: 2,
+    offset: 32,
+  },
+  bacon: {
+    id: 'bacon',
+    name: 'Bacon crocante',
+    image: '/images/ingredients/protein/bacon.svg',
+    price: 500,
+    max: 2,
+    offset: 26,
+  },
+  lettuce: {
+    id: 'lettuce',
+    name: 'Alface',
+    image: '/images/ingredients/vegetables/lettuce.svg',
+    price: 100,
+    max: 1,
+    offset: 23,
+  },
+  tomato: {
+    id: 'tomato',
+    name: 'Tomate',
+    image: '/images/ingredients/vegetables/tomato.svg',
+    price: 150,
+    max: 1,
+    offset: 26,
+  },
+  'red-onion': {
+    id: 'red-onion',
+    name: 'Cebola roxa',
+    image: '/images/ingredients/vegetables/red-onion.svg',
+    price: 150,
+    max: 1,
+    offset: 21,
+  },
+  pickles: {
+    id: 'pickles',
+    name: 'Picles',
+    image: '/images/ingredients/vegetables/pickles.svg',
+    price: 100,
+    max: 1,
+    offset: 21,
+  },
+  'house-sauce': {
+    id: 'house-sauce',
+    name: 'Molho da casa',
+    image: '/images/ingredients/sauces/house-sauce.svg',
+    price: 150,
+    max: 1,
+    offset: 25,
+  },
+  'herb-sauce': {
+    id: 'herb-sauce',
+    name: 'Molho de ervas',
+    image: '/images/ingredients/sauces/herb-sauce.svg',
+    price: 150,
+    max: 1,
+    offset: 25,
+  },
+};
+export function defaultSelection(): BurgerSelection {
+  return {
+    bread: 'sesame-top',
+    protein: 'smash-beef',
+    proteinCount: 1,
+    extras: { cheddar: 1, bacon: 0, lettuce: 0, tomato: 0, 'red-onion': 0, pickles: 1 },
+    sauce: 'house-sauce',
+  };
+}
+export const builderSteps = ['Pão', 'Proteína', 'Extras', 'Molho'];

@@ -1,0 +1,126 @@
+.header {
+  height: var(--header);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #171513f2;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #f7efdf12;
+}
+.inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav {
+  display: flex;
+  gap: 36px;
+  font-size: 14px;
+}
+.nav a {
+  padding: 12px 0;
+  color: var(--sand);
+  transition: color 0.2s;
+}
+.nav a:hover {
+  color: var(--cream);
+}
+.nav span {
+  color: var(--ember);
+  margin-left: 4px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #55493d;
+  background: transparent;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.bag:hover {
+  border-color: var(--ember);
+}
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ember);
+  color: var(--coal);
+  font-size: 12px;
+  font-weight: 700;
+}
+.toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .nav {
+    gap: 20px;
+  }
+  .bagLabel {
+    display: none;
+  }
+  .inner > a img {
+    width: 174px;
+    height: auto;
+  }
+}
+@media (max-width: 660px) {
+  .header {
+    height: 78px;
+  }
+  .inner {
+    gap: 10px;
+  }
+  .inner > a img {
+    width: 155px;
+  }
+  .toggle {
+    display: flex;
+  }
+  .bag {
+    padding: 8px;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .bag > span:first-child {
+    width: 19px;
+    height: 19px;
+  }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    background: var(--coal);
+    padding: 20px;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .nav.expanded {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .nav a {
+    font-size: 18px;
+    padding: 12px 4px;
+  }
+}

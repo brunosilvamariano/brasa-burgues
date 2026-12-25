@@ -1,0 +1,177 @@
+{
+  "style": "Ilustração vetorial original; não fotografia recortada.",
+  "coordinateSystem": {
+    "width": 800,
+    "height": 240,
+    "anchor": {
+      "x": 400,
+      "y": 120
+    }
+  },
+  "defaultStack": [
+    "brioche-bottom",
+    "smash-beef",
+    "cheddar",
+    "pickles",
+    "house-sauce",
+    "sesame-top"
+  ],
+  "layers": [
+    {
+      "id": "brioche-top",
+      "name": "Pão brioche — tampa",
+      "path": "/images/ingredients/bread/brioche-top.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 70
+    },
+    {
+      "id": "sesame-top",
+      "name": "Pão com gergelim — tampa",
+      "path": "/images/ingredients/bread/sesame-top.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 70
+    },
+    {
+      "id": "brioche-bottom",
+      "name": "Pão brioche — base",
+      "path": "/images/ingredients/bread/brioche-bottom.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 46
+    },
+    {
+      "id": "smash-beef",
+      "name": "Carne smash bovina",
+      "path": "/images/ingredients/protein/smash-beef.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 43
+    },
+    {
+      "id": "chickpea-patty",
+      "name": "Disco de grão-de-bico",
+      "path": "/images/ingredients/protein/chickpea-patty.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 50
+    },
+    {
+      "id": "cheddar",
+      "name": "Fatia de cheddar",
+      "path": "/images/ingredients/cheese/cheddar.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 22
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon crocante",
+      "path": "/images/ingredients/protein/bacon.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 25
+    },
+    {
+      "id": "lettuce",
+      "name": "Alface",
+      "path": "/images/ingredients/vegetables/lettuce.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 22
+    },
+    {
+      "id": "tomato",
+      "name": "Tomate",
+      "path": "/images/ingredients/vegetables/tomato.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 26
+    },
+    {
+      "id": "red-onion",
+      "name": "Cebola roxa",
+      "path": "/images/ingredients/vegetables/red-onion.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 19
+    },
+    {
+      "id": "pickles",
+      "name": "Picles",
+      "path": "/images/ingredients/vegetables/pickles.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 18
+    },
+    {
+      "id": "house-sauce",
+      "name": "Molho da casa",
+      "path": "/images/ingredients/sauces/house-sauce.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 16
+    },
+    {
+      "id": "herb-sauce",
+      "name": "Molho de ervas",
+      "path": "/images/ingredients/sauces/herb-sauce.svg",
+      "width": 800,
+      "height": 240,
+      "anchor": {
+        "x": 400,
+        "y": 120
+      },
+      "stackStep": 16
+    }
+  ]
+}

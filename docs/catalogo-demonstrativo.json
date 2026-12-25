@@ -1,0 +1,194 @@
+{
+  "fictional": true,
+  "currency": "BRL",
+  "priceUnit": "centavos",
+  "purpose": "Dados demonstrativos; não representam uma oferta comercial real.",
+  "ordering": {
+    "enabled": false,
+    "mode": "portfolio-demo",
+    "phone": null,
+    "address": null,
+    "checkout": null
+  },
+  "products": [
+    {
+      "id": "classico-47",
+      "name": "Clássico 47",
+      "category": "burgers",
+      "price": 2990,
+      "description": "Brioche com gergelim, smash bovino, cheddar, picles e molho da casa.",
+      "image": "/images/products/classico-47.webp",
+      "alt": "Hambúrguer clássico com uma carne smash, cheddar e picles em pão com gergelim.",
+      "layers": [
+        "brioche-bottom",
+        "smash-beef",
+        "cheddar",
+        "pickles",
+        "house-sauce",
+        "sesame-top"
+      ]
+    },
+    {
+      "id": "duplo-bacon",
+      "name": "Duplo Bacon",
+      "category": "burgers",
+      "price": 3990,
+      "description": "Brioche com gergelim, dois smash bovinos, cheddar, bacon e molho da casa.",
+      "image": "/images/products/duplo-bacon.webp",
+      "alt": "Hambúrguer com duas carnes smash, cheddar e bacon em pão com gergelim.",
+      "layers": [
+        "brioche-bottom",
+        "smash-beef",
+        "cheddar",
+        "smash-beef",
+        "cheddar",
+        "bacon",
+        "house-sauce",
+        "sesame-top"
+      ]
+    },
+    {
+      "id": "verde-da-casa",
+      "name": "Verde da Casa",
+      "category": "burgers",
+      "price": 3190,
+      "description": "Brioche com gergelim, disco de grão-de-bico, alface, tomate, cebola roxa e molho de ervas.",
+      "image": "/images/products/verde-da-casa.webp",
+      "alt": "Hambúrguer de grão-de-bico com alface, tomate, cebola roxa e molho de ervas.",
+      "layers": [
+        "brioche-bottom",
+        "chickpea-patty",
+        "lettuce",
+        "tomato",
+        "red-onion",
+        "herb-sauce",
+        "sesame-top"
+      ]
+    },
+    {
+      "id": "batata-frita",
+      "name": "Batata Frita",
+      "category": "sides",
+      "price": 1490,
+      "description": "Porção demonstrativa de batatas fritas.",
+      "image": "/images/sides/batata-frita.webp",
+      "alt": "Batatas fritas douradas em uma tigela preta."
+    },
+    {
+      "id": "refrigerante-cola",
+      "name": "Refrigerante Cola",
+      "category": "drinks",
+      "price": 890,
+      "description": "Copo de refrigerante cola com gelo; sem marca comercial.",
+      "image": "/images/drinks/refrigerante-cola.webp",
+      "alt": "Copo transparente de refrigerante cola com gelo."
+    },
+    {
+      "id": "combo-47",
+      "name": "Combo 47",
+      "category": "combos",
+      "price": 4490,
+      "description": "Clássico 47, batatas fritas e refrigerante cola.",
+      "image": "/images/combos/combo-47.webp",
+      "alt": "Combo com hambúrguer clássico, batatas fritas e copo de refrigerante cola.",
+      "includes": [
+        "classico-47",
+        "batata-frita",
+        "refrigerante-cola"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "brioche-top",
+      "name": "Pão brioche — tampa",
+      "image": "/images/ingredients/bread/brioche-top.svg",
+      "png": "/images/ingredients/bread/brioche-top.png",
+      "group": "bread"
+    },
+    {
+      "id": "sesame-top",
+      "name": "Pão com gergelim — tampa",
+      "image": "/images/ingredients/bread/sesame-top.svg",
+      "png": "/images/ingredients/bread/sesame-top.png",
+      "group": "bread"
+    },
+    {
+      "id": "brioche-bottom",
+      "name": "Pão brioche — base",
+      "image": "/images/ingredients/bread/brioche-bottom.svg",
+      "png": "/images/ingredients/bread/brioche-bottom.png",
+      "group": "bread"
+    },
+    {
+      "id": "smash-beef",
+      "name": "Carne smash bovina",
+      "image": "/images/ingredients/protein/smash-beef.svg",
+      "png": "/images/ingredients/protein/smash-beef.png",
+      "group": "protein"
+    },
+    {
+      "id": "chickpea-patty",
+      "name": "Disco de grão-de-bico",
+      "image": "/images/ingredients/protein/chickpea-patty.svg",
+      "png": "/images/ingredients/protein/chickpea-patty.png",
+      "group": "protein"
+    },
+    {
+      "id": "cheddar",
+      "name": "Fatia de cheddar",
+      "image": "/images/ingredients/cheese/cheddar.svg",
+      "png": "/images/ingredients/cheese/cheddar.png",
+      "group": "cheese"
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon crocante",
+      "image": "/images/ingredients/protein/bacon.svg",
+      "png": "/images/ingredients/protein/bacon.png",
+      "group": "protein"
+    },
+    {
+      "id": "lettuce",
+      "name": "Alface",
+      "image": "/images/ingredients/vegetables/lettuce.svg",
+      "png": "/images/ingredients/vegetables/lettuce.png",
+      "group": "vegetables"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomate",
+      "image": "/images/ingredients/vegetables/tomato.svg",
+      "png": "/images/ingredients/vegetables/tomato.png",
+      "group": "vegetables"
+    },
+    {
+      "id": "red-onion",
+      "name": "Cebola roxa",
+      "image": "/images/ingredients/vegetables/red-onion.svg",
+      "png": "/images/ingredients/vegetables/red-onion.png",
+      "group": "vegetables"
+    },
+    {
+      "id": "pickles",
+      "name": "Picles",
+      "image": "/images/ingredients/vegetables/pickles.svg",
+      "png": "/images/ingredients/vegetables/pickles.png",
+      "group": "vegetables"
+    },
+    {
+      "id": "house-sauce",
+      "name": "Molho da casa",
+      "image": "/images/ingredients/sauces/house-sauce.svg",
+      "png": "/images/ingredients/sauces/house-sauce.png",
+      "group": "sauces"
+    },
+    {
+      "id": "herb-sauce",
+      "name": "Molho de ervas",
+      "image": "/images/ingredients/sauces/herb-sauce.svg",
+      "png": "/images/ingredients/sauces/herb-sauce.png",
+      "group": "sauces"
+    }
+  ]
+}

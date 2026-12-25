@@ -1,0 +1,37 @@
+.control {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid #b3a18c66;
+  border-radius: 10px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.control button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+}
+.control button:not(:disabled):hover {
+  background: #a88c6420;
+}
+.control output {
+  min-width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.control button:disabled {
+  opacity: 0.25;
+}
+@media (pointer: coarse) {
+  .control button {
+    width: 40px;
+    height: 40px;
+  }
+}

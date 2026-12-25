@@ -1,0 +1,29 @@
+{
+  "name": "Brasa 47",
+  "fictional": true,
+  "purpose": "Projeto demonstrativo de portfólio da Clarideias Digitais",
+  "tagline": "Smash do seu jeito.",
+  "colors": {
+    "charcoal": "#171513",
+    "cream": "#F7EFDF",
+    "ember": "#F26332",
+    "emberDark": "#B73E17",
+    "muted": "#C9BBA8"
+  },
+  "font": {
+    "family": "Bricolage Grotesque",
+    "weights": [
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "local": "/fonts/bricolage-grotesque/bricolage-grotesque-latin-variable.woff2"
+  },
+  "stack": {
+    "framework": "Next.js",
+    "language": "TypeScript",
+    "status": "Não implementado"
+  }
+}

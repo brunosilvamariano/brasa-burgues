@@ -1,0 +1,563 @@
+{
+  "resources": [
+    {
+      "path": "design/originals/combos/combo-47.png",
+      "bytes": 2222078,
+      "sha256": "67968a252a144f1c66b5ccc7f52ba1a340c99839eb9aa09d93e62af6f0e83497",
+      "width": 1254,
+      "height": 1254,
+      "alpha": false
+    },
+    {
+      "path": "design/originals/drinks/refrigerante-cola.png",
+      "bytes": 1969006,
+      "sha256": "f2072b1a0a31a488848797bcd0bbc0fbd34b56e799e727e213a9cb86207c9f87",
+      "width": 1254,
+      "height": 1254,
+      "alpha": false
+    },
+    {
+      "path": "design/originals/hero/hero-desktop.png",
+      "bytes": 2004913,
+      "sha256": "c68012fab20a3c03374c8bee5aedac5e04009348c672d4144c50661e1dfbcb5b",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "path": "design/originals/hero/hero-mobile.png",
+      "bytes": 1776147,
+      "sha256": "a3534885718ed312c2c14d37919369969ae046db2ecd119d59670d0c868d934b",
+      "width": 1086,
+      "height": 1448,
+      "alpha": false
+    },
+    {
+      "path": "design/originals/products/classico-47.png",
+      "bytes": 2124825,
+      "sha256": "7d24e2cddcae32979ceea17737e209dd37ed82800ae6820ceeec98c25fddddde",
+      "width": 1254,
+      "height": 1254,
+      "alpha": false
+    },
+    {
+      "path": "design/originals/products/duplo-bacon.png",
+      "bytes": 2181788,
+      "sha256": "6363905f3f749efd4ed5d1fa9417be38c69865189b13928e6307a90452205088",
+      "width": 1254,
+      "height": 1254,
+      "alpha": false
+    },
+    {
+      "path": "design/originals/products/verde-da-casa.png",
+      "bytes": 2174883,
+      "sha256": "a9e14c78664e3dc32b0718d33f325fa6203b779aa7bb315133b560673b628300",
+      "width": 1254,
+      "height": 1254,
+      "alpha": false
+    },
+    {
+      "path": "design/originals/sides/batata-frita.png",
+      "bytes": 1888596,
+      "sha256": "a3c0d4a988ca865c5b68669c18f50b536cd1bdfd3378d4d5ec3093cd6e4de794",
+      "width": 1254,
+      "height": 1254,
+      "alpha": false
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/01.svg",
+      "bytes": 12718,
+      "sha256": "db43bcdb9c62a0f82ad36a6f745415b2a5f63018c4af3cf7011c971046ab652c"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/02.svg",
+      "bytes": 12913,
+      "sha256": "e157e3abdf253b4f160981a53b358a4c628345ac84665ab681dbfabf361f244f"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/03.svg",
+      "bytes": 12916,
+      "sha256": "9839735d5b36ba6799dbee258db89f310fdcb737c93cbfa6453fe8e450df4660"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/04.svg",
+      "bytes": 12907,
+      "sha256": "7a54dc8a67855e65cf03ae8ccd8970a4e98fa82514525cad5fa916ca6471f870"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/05.svg",
+      "bytes": 12908,
+      "sha256": "fa48b7a4fa74b31c595c4c18418c9c3759e441940a691ddb1f4fd328a72c955e"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/06.svg",
+      "bytes": 12908,
+      "sha256": "dccf8409067869c8ee8cc2117796918c6349696f1d11af090db1b4f94b7b473d"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/07.svg",
+      "bytes": 12802,
+      "sha256": "a0e791441012b16dd0c012aaa00e0e915c47eda782fb8e4b96be4e551ec314d5"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/08.svg",
+      "bytes": 12805,
+      "sha256": "841c26b4bc2f69eb1eddfa106be74f9414a53581c6b636eb13c54f3904f6f9e7"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/09.svg",
+      "bytes": 12804,
+      "sha256": "c5aaf3add34f8b765490f4e1755c029815107201865e89110c5a1c58957785ca"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/10.svg",
+      "bytes": 12804,
+      "sha256": "51ec0d3569a24c40d5be02e883dcef1062e147ef4b7622d373157a37b8c572bd"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/11.svg",
+      "bytes": 12803,
+      "sha256": "e8501affa4fb2ca12c43372d27adb72e8d3163a0d07dd678cec377d6303241ed"
+    },
+    {
+      "path": "public/animations/burger-assembly/frames/12.svg",
+      "bytes": 12716,
+      "sha256": "9793ada62d04e99b335932b45ecb9af35221c69471ffced4d06186c2c00fbd67"
+    },
+    {
+      "path": "public/animations/burger-assembly/preview.webp",
+      "bytes": 270636,
+      "sha256": "63953be74320577587e7a7d8f6ae08f1a28cbdd75ec155b60dde06c361534a65",
+      "width": 800,
+      "height": 720,
+      "alpha": true,
+      "pages": 12
+    },
+    {
+      "path": "public/animations/burger-assembly/sequence.json",
+      "bytes": 774,
+      "sha256": "543864c22a6056d4673a4c05a2bbfbd43f2176dfda6fb08ea112764f48d5ad01"
+    },
+    {
+      "path": "public/brand/favicon.svg",
+      "bytes": 694,
+      "sha256": "8c857145b70b48e3910193a4647e10ab2960e7626f09a7e2dce5b41b2c89aabf"
+    },
+    {
+      "path": "public/brand/icon-180.png",
+      "bytes": 4343,
+      "sha256": "5895a2e8a10c5af1bf2e1fca3ff5fba08e94f9323e7b37d972b999d4c1f75579",
+      "width": 180,
+      "height": 180,
+      "alpha": true
+    },
+    {
+      "path": "public/brand/icon-192.png",
+      "bytes": 4710,
+      "sha256": "86fbb615337d7a46c081ff557239424c3688e9533877dc114d8f2bab863f0546",
+      "width": 192,
+      "height": 192,
+      "alpha": true
+    },
+    {
+      "path": "public/brand/icon-32.png",
+      "bytes": 755,
+      "sha256": "ff1ae8f28f00001d4554aa4a23cfc9a3e6166f880dac03aaee175cb7aaa05a04",
+      "width": 32,
+      "height": 32,
+      "alpha": true
+    },
+    {
+      "path": "public/brand/icon-512.png",
+      "bytes": 16668,
+      "sha256": "db8305ce2046659c11c241090ebfc3ddda0dc4619f00193b58721f1d16c07cff",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    },
+    {
+      "path": "public/brand/logo-dark.svg",
+      "bytes": 9405,
+      "sha256": "db9e9ec870d0c61a93319f7c11bdc390b19f962c9475802c035052d7e932e7f5"
+    },
+    {
+      "path": "public/brand/logo-light.svg",
+      "bytes": 9405,
+      "sha256": "f754f02f47edafa2141a1a66c0196ac04770353c11a08f1f30ab5b375bd9a1a3"
+    },
+    {
+      "path": "public/brand/logo-mono-dark.svg",
+      "bytes": 9405,
+      "sha256": "d5bb704df2f825610669f2ee284ca45309b6debee4698505a43cbb7eea9daea9"
+    },
+    {
+      "path": "public/brand/logo-mono-light.svg",
+      "bytes": 9405,
+      "sha256": "d685b1754416b898d386b0a9431b42814579952ce01806236ec9194bf743e163"
+    },
+    {
+      "path": "public/brand/symbol-dark.svg",
+      "bytes": 596,
+      "sha256": "1bb59d889d3430bea1f64a44632f05a2ae1f27c90c1281965aa6c6e247408538"
+    },
+    {
+      "path": "public/brand/symbol-light.svg",
+      "bytes": 596,
+      "sha256": "e183628c72dac7ac1d297e64e3547974d71fbcaca29d736856323bfb9c98afa3"
+    },
+    {
+      "path": "public/brand/symbol-mono-dark.svg",
+      "bytes": 596,
+      "sha256": "c4094ef9232dce491ded0de000c34d8dd3f54439efe50930ea0fc5fff0691fab"
+    },
+    {
+      "path": "public/brand/symbol-mono-light.svg",
+      "bytes": 596,
+      "sha256": "6d90978c57b09a1def38e4b1893668c0949cbab1d97f1f6747e7725dd97816a0"
+    },
+    {
+      "path": "public/fonts/bricolage-grotesque/bricolage-grotesque-latin-variable.woff2",
+      "bytes": 41248,
+      "sha256": "183c5d98c55eca732194a0ed8ffa9c41621d573e6ffc95a0117953c9f981ced4"
+    },
+    {
+      "path": "public/icons/interface/arrow-right.svg",
+      "bytes": 299,
+      "sha256": "07979dd94a5ae6e1385e37a6f2ccf69766d409d89041daff3cf7ae9d3a522da7"
+    },
+    {
+      "path": "public/icons/interface/burger.svg",
+      "bytes": 542,
+      "sha256": "d0d9827c068f6e938f529f36506749a79094719d16bedbe9ad517ba9f12322f3"
+    },
+    {
+      "path": "public/icons/interface/check.svg",
+      "bytes": 269,
+      "sha256": "05fb011f9182b6f79671d04f96aecd5fd4cfa55e5d5eab63ffcb873490329ccd"
+    },
+    {
+      "path": "public/icons/interface/chevron-right.svg",
+      "bytes": 275,
+      "sha256": "c6f6130bb558e454257c64f8148806c77c0a7fbb02c4ce971d73cc4ef8a2b75d"
+    },
+    {
+      "path": "public/icons/interface/circle-check.svg",
+      "bytes": 341,
+      "sha256": "8ef89e9113bfa5d8eb31f85a3b536f81873382d51c49fe77545f6cf19b673cfe"
+    },
+    {
+      "path": "public/icons/interface/clock.svg",
+      "bytes": 305,
+      "sha256": "2452851c7f5a8904750f2529532f9fe0c6832fbb3c12ba5b7ff5af7342e31218"
+    },
+    {
+      "path": "public/icons/interface/close.svg",
+      "bytes": 288,
+      "sha256": "35a83efceca8632cf909ecc36bf32955b1714ff419b93e9a980fc786e48d4388"
+    },
+    {
+      "path": "public/icons/interface/credit-card.svg",
+      "bytes": 366,
+      "sha256": "1d83b00073fee7da75ed7ab6983008098bbcd0f7b572e72d40c724d286dea6cd"
+    },
+    {
+      "path": "public/icons/interface/delivery.svg",
+      "bytes": 557,
+      "sha256": "122fc343b4993d97b8e2b15c96f3d9141355004329d83d338701105ff2524f4c"
+    },
+    {
+      "path": "public/icons/interface/flame.svg",
+      "bytes": 344,
+      "sha256": "b88914f190bf2e90687eddf6b8d8d7d19d96f214cdf0b75e31b76d771711bb5a"
+    },
+    {
+      "path": "public/icons/interface/info.svg",
+      "bytes": 329,
+      "sha256": "52946f53304aefc7e0dd5c52a6b24666d29f2572f453481245f1d87c03d08c83"
+    },
+    {
+      "path": "public/icons/interface/map-pin.svg",
+      "bytes": 395,
+      "sha256": "99980a1626fe96c469d764c64af12b0d11695a84235b16021c5f308be2a5bd46"
+    },
+    {
+      "path": "public/icons/interface/menu.svg",
+      "bytes": 312,
+      "sha256": "f573d6c8cccbd455c9f631ca711c717a59ddb9e8d23b39207c69f20012050b04"
+    },
+    {
+      "path": "public/icons/interface/minus.svg",
+      "bytes": 262,
+      "sha256": "8fa552828b4d55148e3f2eddefdae7e799059cc1c37fc4a1e756d63458bcabf3"
+    },
+    {
+      "path": "public/icons/interface/phone.svg",
+      "bytes": 467,
+      "sha256": "e4727b436381db0ff605357e6b78cfa21f8c4382cf10edbcb1dac260d63267f2"
+    },
+    {
+      "path": "public/icons/interface/plus.svg",
+      "bytes": 287,
+      "sha256": "4c67f20948ea9b4f08f1dd751680bc4beb0abdf2584eda402b98ff52f6596002"
+    },
+    {
+      "path": "public/icons/interface/search.svg",
+      "bytes": 310,
+      "sha256": "db1eccb9fc1d26a76c55b652c4e96b525501baa439ab4d343487ee37d52a9428"
+    },
+    {
+      "path": "public/icons/interface/shopping-bag.svg",
+      "bytes": 463,
+      "sha256": "38c4cbbff503ea8407a76dacf46ad0520dd209134c7009535a9d4e3660770dc8"
+    },
+    {
+      "path": "public/icons/interface/trash.svg",
+      "bytes": 442,
+      "sha256": "00508abe16d4aec277c9a8067ea35fe50e8c1fca93b026e1bb95100e61ad9d07"
+    },
+    {
+      "path": "public/icons/interface/wallet.svg",
+      "bytes": 420,
+      "sha256": "f95c5f7cb39fbc4a6cdbe560c29a393a20115bba2dd9956a38a3e45ffab93c03"
+    },
+    {
+      "path": "public/images/backgrounds/ember-grid.svg",
+      "bytes": 394,
+      "sha256": "fc4fd25cf0f6d88f4cf24e0a3563af3230e161213d6b324b972d0e987e000257"
+    },
+    {
+      "path": "public/images/combos/combo-47.webp",
+      "bytes": 202908,
+      "sha256": "981ce956a5a907a1f20ea682e36636de80e25255908268eb956d87829bca12c8",
+      "width": 1200,
+      "height": 1200,
+      "alpha": false
+    },
+    {
+      "path": "public/images/drinks/refrigerante-cola.webp",
+      "bytes": 143194,
+      "sha256": "ab0f7cd89eeca0c93aca2b3c21fd3c5ec7438936532bc2bd4542c83ec33eddf8",
+      "width": 1200,
+      "height": 1200,
+      "alpha": false
+    },
+    {
+      "path": "public/images/hero/hero-desktop.webp",
+      "bytes": 155840,
+      "sha256": "f14a7a401f57f7bd2ca005b798285e5b9104425566f25fb43593510cff0b1a5b",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "path": "public/images/hero/hero-mobile.webp",
+      "bytes": 118458,
+      "sha256": "565b3e9551fd592d6b40d899b0ffa9c042b41b26fbe88483739d501c3386f6d9",
+      "width": 1080,
+      "height": 1440,
+      "alpha": false
+    },
+    {
+      "path": "public/images/ingredients/bread/brioche-bottom.png",
+      "bytes": 9566,
+      "sha256": "c4cf790911e53540be6972d13cb60ab3f49b45c297a344b0c0a0af87e9d6adc6",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/bread/brioche-bottom.svg",
+      "bytes": 1058,
+      "sha256": "f5a406bdcfb2f4998204b7e3efa7663e681a2e1f7cc488c250c35064c02cafb6"
+    },
+    {
+      "path": "public/images/ingredients/bread/brioche-top.png",
+      "bytes": 8656,
+      "sha256": "8e5726408a9abb74cf8c93c8d05bb9a559e1fcf3ffff5f93e0ac57a8f2b8e551",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/bread/brioche-top.svg",
+      "bytes": 1061,
+      "sha256": "d0cf0ed9e34d718ca5edb2d3a061b8dfe33dd69408c1af8fb6f9a9718eafd916"
+    },
+    {
+      "path": "public/images/ingredients/bread/sesame-top.png",
+      "bytes": 11980,
+      "sha256": "b94f17e6a5f15643469011cfefdc67f90401032e71ba3daa32893553b7e7370b",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/bread/sesame-top.svg",
+      "bytes": 3435,
+      "sha256": "a0fbdb56dcaf312fd45de1299e617588d3b8146d8266c3b438e3c339637f5f9d"
+    },
+    {
+      "path": "public/images/ingredients/cheese/cheddar.png",
+      "bytes": 11156,
+      "sha256": "944f12d58dfe38ba85a95b7580ab4a74a6cc0a9e89a8251ceeb034bb894fd342",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/cheese/cheddar.svg",
+      "bytes": 1065,
+      "sha256": "c99287b36bb977bfb37119ce0a101399ab001100185cddc617579302505489cd"
+    },
+    {
+      "path": "public/images/ingredients/protein/bacon.png",
+      "bytes": 15847,
+      "sha256": "95e0e954d0e8c923526b04b537ba6f734836e8dbe88a56759fc10a703c95f5d3",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/protein/bacon.svg",
+      "bytes": 1203,
+      "sha256": "253cc8c15f22e719fbcab0a8767943ab8a24ceaf368e5c616cd4ba51e3e1290e"
+    },
+    {
+      "path": "public/images/ingredients/protein/chickpea-patty.png",
+      "bytes": 19181,
+      "sha256": "9908ceeafa233c8dcf2fe02d4ca69067c05e126171a22724c54e5301199b5e56",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/protein/chickpea-patty.svg",
+      "bytes": 8673,
+      "sha256": "aa97d0a1173843f7f8eb149afce595d081fc4cb381f706cdbd7b27fa643a2c97"
+    },
+    {
+      "path": "public/images/ingredients/protein/smash-beef.png",
+      "bytes": 22491,
+      "sha256": "5257169e4b8e03e16dfa31ea7de3ae86ccb540b28cf866799d2b22e0e89d6731",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/protein/smash-beef.svg",
+      "bytes": 8761,
+      "sha256": "4595c6df7fc85016b2273f6cf97cf3952b6bf8580f59adb830e5dd756b67b4fd"
+    },
+    {
+      "path": "public/images/ingredients/sauces/herb-sauce.png",
+      "bytes": 6006,
+      "sha256": "5bcec41bb16a79e6490f5f9bc637106d39ae7570a6c3fd9edf2d97942d0704e0",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/sauces/herb-sauce.svg",
+      "bytes": 3013,
+      "sha256": "f29e21c2504a6939113c900bdfa284c25658e601fbd39773e4995351c2155e86"
+    },
+    {
+      "path": "public/images/ingredients/sauces/house-sauce.png",
+      "bytes": 8017,
+      "sha256": "90a36d368a71b51ba10f5bc7cfbc5679d83b0207e290eab70dfc0c3b17e92352",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/sauces/house-sauce.svg",
+      "bytes": 981,
+      "sha256": "04b311075137f24bf2d748049c99e68fce0b070f4b604c7fb6b413731b32300f"
+    },
+    {
+      "path": "public/images/ingredients/vegetables/lettuce.png",
+      "bytes": 18442,
+      "sha256": "3a8c34de693cbebce0d1e22ab810b512cc191ed6c49d656cd10735a9bd1db88b",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/vegetables/lettuce.svg",
+      "bytes": 1314,
+      "sha256": "0f399e0a7cec3897070fa27280f051801519a0f08c21b5d00b7b7d4b84bc57b1"
+    },
+    {
+      "path": "public/images/ingredients/vegetables/pickles.png",
+      "bytes": 11496,
+      "sha256": "2eb0488ece9ce54e850142c1fb07bd1d99fb8c18a3cf874c4e648ab93578e585",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/vegetables/pickles.svg",
+      "bytes": 1177,
+      "sha256": "f7002434894c3acd3b7ca3f5663751f83bbe8e319e925269aebbcd4400deefb4"
+    },
+    {
+      "path": "public/images/ingredients/vegetables/red-onion.png",
+      "bytes": 12754,
+      "sha256": "8320b1e967befec8ea83f403b0899241ee42a9974eccd2acf317910b449c6760",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/vegetables/red-onion.svg",
+      "bytes": 1093,
+      "sha256": "de9bfbb4ba197f7b4f4a13cf4d89f3b474312c05483923ab17ff0e54e11f0800"
+    },
+    {
+      "path": "public/images/ingredients/vegetables/tomato.png",
+      "bytes": 11598,
+      "sha256": "a6149442006dbfdc1221ae5d54c28f5ae7b6a150c19f639ff94e3b611681046c",
+      "width": 800,
+      "height": 240,
+      "alpha": true
+    },
+    {
+      "path": "public/images/ingredients/vegetables/tomato.svg",
+      "bytes": 1385,
+      "sha256": "9cb3eaf683f24dca64e97d9668dc7edcf4e4b9ab41956d2dc85b275f8a227cce"
+    },
+    {
+      "path": "public/images/products/classico-47.webp",
+      "bytes": 168586,
+      "sha256": "5c792ad5413fc124f887bf97fba1bc7ccc8d5d4de34fcb43cba3c223a133f472",
+      "width": 1200,
+      "height": 1200,
+      "alpha": false
+    },
+    {
+      "path": "public/images/products/duplo-bacon.webp",
+      "bytes": 185564,
+      "sha256": "eeb77a90ed26935e72624e3ed9ac154e1a58d5f0b4721a361069ce7925bdad5d",
+      "width": 1200,
+      "height": 1200,
+      "alpha": false
+    },
+    {
+      "path": "public/images/products/verde-da-casa.webp",
+      "bytes": 186382,
+      "sha256": "ae39d481aff67d4ece398ab5d3e829d74d6042e2cafaf91646f01757e8c32062",
+      "width": 1200,
+      "height": 1200,
+      "alpha": false
+    },
+    {
+      "path": "public/images/sides/batata-frita.webp",
+      "bytes": 105496,
+      "sha256": "aa9e3fd4dd14e6f7b85f3a5eff8b4596bdb4bd9e2e4ef4ce0e61c2693a6ec3fc",
+      "width": 1200,
+      "height": 1200,
+      "alpha": false
+    }
+  ],
+  "total": 91
+}

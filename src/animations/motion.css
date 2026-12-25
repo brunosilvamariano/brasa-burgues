@@ -1,0 +1,59 @@
+@keyframes soft-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes drawer-enter {
+  from {
+    opacity: 0.6;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.reveal {
+  opacity: 1;
+}
+.js-motion .reveal[data-revealed='false'] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.js-motion .reveal[data-revealed='true'] {
+  animation: soft-enter 0.7s var(--ease) both;
+}
+.hero-enter {
+  animation: soft-enter 0.8s var(--ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js-motion .reveal[data-revealed='false'] {
+    opacity: 1;
+    transform: none;
+  }
+}

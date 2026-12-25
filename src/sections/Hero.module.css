@@ -1,0 +1,231 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #171310;
+}
+.visual {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.visual picture,
+.visual img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.visual img {
+  object-fit: cover;
+  object-position: center 55%;
+}
+.visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #171513 0%, #171513e8 21%, #1715134d 48%, transparent 80%);
+}
+.content {
+  position: relative;
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+}
+.text {
+  padding: 66px 0 86px;
+  max-width: 600px;
+}
+.label {
+  color: var(--ember);
+  margin-bottom: 30px;
+}
+.text h1 {
+  font-size: clamp(68px, 7.5vw, 110px);
+  letter-spacing: -0.062em;
+  line-height: 0.98;
+}
+.text h1 span {
+  color: var(--ember);
+}
+.description {
+  color: var(--cream-muted);
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 430px;
+  margin-top: 28px;
+}
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+.menuLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f7efdf6b;
+}
+.note {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sand);
+  margin-top: 32px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  background: var(--ember);
+  border-radius: 50%;
+}
+.sticker {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  width: 130px;
+  height: 130px;
+  border: 1px solid #c9bba84d;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  transform: rotate(12deg);
+  background: #1715138c;
+}
+.sticker > span:first-child {
+  color: var(--ember);
+}
+.bottom {
+  border-top: 1px solid #f7efdf20;
+  background: #171513a8;
+}
+.bottomInner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 70px;
+  font-size: 12px;
+  color: var(--cream-muted);
+}
+.bottomInner > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bottomInner > span > span {
+  color: var(--ember);
+}
+.demo {
+  margin-left: auto;
+  color: var(--sand);
+  font-size: 10px;
+}
+@media (min-width: 1600px) {
+  .visual img {
+    object-position: center 60%;
+  }
+  .content {
+    min-height: 760px;
+  }
+}
+@media (max-width: 900px) {
+  .content {
+    min-height: 650px;
+  }
+  .text {
+    max-width: 510px;
+  }
+  .sticker {
+    display: none;
+  }
+  .bottomInner {
+    gap: 20px;
+  }
+  .bottomInner > span:nth-child(3) {
+    display: none;
+  }
+  .demo {
+    max-width: 150px;
+    text-align: right;
+  }
+  .visual img {
+    object-position: 60% center;
+  }
+}
+@media (max-width: 600px) {
+  .content {
+    min-height: 845px;
+    align-items: flex-start;
+  }
+  .text {
+    padding: 48px 0 0;
+    max-width: 100%;
+  }
+  .label {
+    font-size: 10px;
+    margin-bottom: 24px;
+  }
+  .text h1 {
+    font-size: clamp(44px, 14vw, 58px);
+  }
+  .description {
+    font-size: 16px;
+    max-width: 350px;
+    margin-top: 22px;
+  }
+  .buttons {
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .buttons > a:first-child {
+    font-size: 14px;
+  }
+  .menuLink {
+    font-size: 13px;
+    background: #171513ed;
+    padding: 12px 14px;
+    border: 1px solid #f7efdf6b;
+    border-radius: 12px;
+  }
+  .note {
+    font-size: 10px;
+    margin-top: 22px;
+  }
+  .visual img {
+    object-position: center bottom;
+  }
+  .visual::after {
+    background: linear-gradient(180deg, #171513 0%, #171513e8 30%, #17151322 58%, transparent 85%);
+  }
+  .bottomInner {
+    min-height: 74px;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    font-size: 11px;
+    justify-content: space-between;
+  }
+  .demo {
+    margin: 0;
+    max-width: 100%;
+    flex-basis: 100%;
+    text-align: left;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .note {
+    display: none;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "recursos-preparados-sem-implementacao",
+  "brand": "Brasa 47",
+  "fictional": true,
+  "framework": "Next.js",
+  "language": "TypeScript",
+  "applicationCodeIncluded": false,
+  "photos": 8,
+  "ingredientLayers": 13,
+  "localIcons": 20,
+  "animationFrames": 12,
+  "fontFamily": "Bricolage Grotesque",
+  "cdnRequiredForAssets": false,
+  "implementationPending": [
+    "Páginas e componentes React",
+    "Carrinho e seleção de ingredientes",
+    "Cálculo de preços e estado",
+    "Integrações e destino dos pedidos",
+    "Comportamento responsivo e acessibilidade da interface",
+    "Testes de interação e desempenho"
+  ]
+}

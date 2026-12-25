@@ -1,0 +1,16 @@
+:root {
+  --coal: #171513;
+  --coal-soft: #211d19;
+  --cream: #f7efdf;
+  --cream-muted: #dfd3c1;
+  --ember: #f26332;
+  --ember-hover: #ff7c4e;
+  --ember-dark: #b73e17;
+  --sand: #c9bba8;
+  --line-dark: #39312a;
+  --line-light: #ded1bc;
+  --radius: 24px;
+  --container: 1280px;
+  --header: 100px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

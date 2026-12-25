@@ -1,0 +1,239 @@
+.dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(100%, 520px);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--cream);
+  color: var(--coal);
+  box-shadow: -20px 0 80px #0005;
+  overflow: auto;
+}
+.dialog[open] {
+  animation: drawer-enter 0.3s var(--ease);
+}
+.dialog::backdrop {
+  background: #080604b5;
+  backdrop-filter: blur(4px);
+}
+.content {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 32px 28px 25px;
+  border-bottom: 1px solid var(--line-light);
+}
+.header p {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #8d765c;
+  margin-bottom: 12px;
+}
+.header h2 {
+  font-size: 38px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.header h2 span {
+  font-size: 13px;
+  border: 1px solid #c9bba8;
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.close {
+  background: none;
+  border: 1px solid #c9bba8;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.list {
+  padding: 0 28px;
+  flex: 1;
+}
+.item {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--line-light);
+  padding: 24px 0;
+}
+.itemImage {
+  position: relative;
+  width: 84px;
+  height: 88px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--coal);
+}
+.itemImage img {
+  object-fit: contain;
+}
+.itemBody {
+  min-width: 0;
+  flex: 1;
+}
+.itemTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.itemTitle h3 {
+  font-size: 21px;
+}
+.itemTitle button {
+  background: none;
+  border: 0;
+  color: #9a7357;
+  min-width: 30px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+}
+.itemBody p {
+  font-size: 11px;
+  color: #8b7762;
+  line-height: 1.5;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.itemBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.itemBottom strong {
+  font-size: 17px;
+  white-space: nowrap;
+}
+.itemBottom > span {
+  font-size: 13px;
+}
+.footer {
+  padding: 25px 28px 30px;
+  border-top: 1px solid var(--line-light);
+  margin-top: 30px;
+}
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+.subtotal strong {
+  font-size: 28px;
+  letter-spacing: -0.05em;
+}
+.fine {
+  font-size: 10px;
+  color: #88725b;
+  margin-top: 6px;
+}
+.checkout {
+  width: 100%;
+  margin-top: 22px;
+  justify-content: space-between;
+}
+.back {
+  display: block;
+  margin: 15px auto 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: #76604c;
+  text-decoration: underline;
+  padding: 10px;
+}
+.demo {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  border: 1px solid #cfbba1;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 25px;
+  color: #76604c;
+}
+.demo strong {
+  display: block;
+  color: var(--coal);
+}
+.empty,
+.success {
+  padding: 60px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 25px;
+  flex: 1;
+  justify-content: center;
+}
+.empty > span,
+.success > span {
+  color: var(--ember-dark);
+}
+.empty h3,
+.success h3 {
+  font-size: 34px;
+}
+.empty p,
+.success p {
+  color: #7c6854;
+  font-size: 15px;
+  max-width: 340px;
+}
+.empty button,
+.success button {
+  font-size: 14px;
+  margin-top: 10px;
+}
+@media (max-width: 420px) {
+  .header {
+    padding: 26px 20px;
+  }
+  .header h2 {
+    font-size: 33px;
+  }
+  .list {
+    padding-inline: 20px;
+  }
+  .footer {
+    padding: 24px 20px;
+  }
+  .item {
+    gap: 13px;
+  }
+  .itemImage {
+    width: 66px;
+    height: 74px;
+  }
+  .itemBottom {
+    flex-wrap: wrap;
+  }
+  .itemBody p {
+    font-size: 11px;
+  }
+}
