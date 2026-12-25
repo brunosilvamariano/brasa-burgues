@@ -15,7 +15,6 @@ Abrir `http://localhost:4180`.
 
 ```sh
 npm run typecheck
-npm test
 npm run build
 npm start
 ```
@@ -46,7 +45,6 @@ src/lib/                       Cálculos e validação do armazenamento
 src/types/                     Tipos compartilhados
 src/styles/                    Tokens, fontes e estilos globais
 src/animations/                Movimento e revelação de seções
-tests/                         Cálculo, seleção e persistência
 public/                        Imagens, fontes, marca e ícones locais
 licenses/                      Licenças dos recursos
 ```

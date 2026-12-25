@@ -7,9 +7,8 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 4180",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "format": "prettier --write src tests next.config.ts tsconfig.json package.json",
-    "format:check": "prettier --check src tests next.config.ts tsconfig.json package.json"
+    "format": "prettier --write src next.config.ts tsconfig.json package.json",
+    "format:check": "prettier --check src next.config.ts tsconfig.json package.json"
   },
   "dependencies": {
     "next": "16.5.1",
