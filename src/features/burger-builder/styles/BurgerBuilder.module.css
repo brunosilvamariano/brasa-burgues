@@ -281,28 +281,3 @@
     font-size: 11px;
   }
 }
-
-.drinkChoice {
-  margin-bottom: 24px;
-  display: grid;
-  gap: 10px;
-}
-.drinkChoice label {
-  font-weight: 700;
-  font-size: 16px;
-}
-.drinkChoice select {
-  width: 100%;
-  min-height: 48px;
-  border: 1px solid #bba78e;
-  border-radius: 10px;
-  padding: 12px;
-  font: inherit;
-  background: #fff9ed;
-  color: var(--coal);
-}
-.drinkChoice p {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #705d49;
-}

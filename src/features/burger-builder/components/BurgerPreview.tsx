@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { extraOrder, ingredients } from '@/data/ingredients';
 import type { BurgerSelection } from '@/types/catalog';
 import styles from '../styles/BurgerPreview.module.css';
@@ -11,7 +10,6 @@ export function BurgerPreview({
   exploded: boolean;
   compact?: boolean;
 }) {
-  const titleId = useId();
   const layerIds = [
     'brioche-bottom',
     ...Array.from({ length: selection.proteinCount }, () => selection.protein),
@@ -30,12 +28,13 @@ export function BurgerPreview({
     scale = Math.min(1, 510 / (lowest - highest));
   return (
     <div className={`${styles.preview} ${compact ? styles.compact : ''}`}>
-      <div className={styles.orbit} aria-hidden="true" />
       <span className={styles.corner}>SUA COMBINAÇÃO</span>
-      <svg viewBox="0 0 800 700" role="img" aria-labelledby={titleId} className={styles.svg}>
-        <title id={titleId}>
-          {`Montagem ilustrada do seu hambúrguer com ${layerIds.length} camadas`}
-        </title>
+      <svg
+        viewBox="0 0 800 700"
+        role="img"
+        aria-label={`Seu hambúrguer montado com ${layerIds.length} camadas`}
+        className={styles.svg}
+      >
         <ellipse cx="400" cy="604" rx="230" ry="17" fill="#000" opacity=".2" />
         <g
           className="burger-assembly"

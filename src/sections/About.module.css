@@ -13,7 +13,7 @@
   position: relative;
   min-width: 0;
   width: 100%;
-  max-width: 420px;
+  max-width: 520px;
   justify-self: center;
 }
 .visual img {
@@ -115,7 +115,7 @@
     gap: 38px;
   }
   .visual {
-    max-width: 360px;
+    max-width: 420px;
   }
   .visual img {
     aspect-ratio: 1;

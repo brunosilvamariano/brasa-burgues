@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { useBurgerBuilder } from '../hooks/useBurgerBuilder';
 import { BurgerPreview } from './BurgerPreview';
+import { DrinkPicker } from './DrinkPicker';
 import { IngredientPicker } from './IngredientPicker';
 import { products } from '@/data/catalog';
 import { builderSteps, ingredients, extraOrder, BASE_PRICE } from '@/data/ingredients';
@@ -126,22 +127,7 @@ export function BurgerBuilder() {
               <IngredientPicker model={model} />
             </div>
             <div className={styles.panelBottom}>
-              <div className={styles.drinkChoice}>
-                <label htmlFor="builder-drink">Vai querer uma bebida?</label>
-                <select
-                  id="builder-drink"
-                  value={drinkId}
-                  onChange={(event) => setDrinkId(event.target.value)}
-                >
-                  <option value="">Sem bebida</option>
-                  {drinks.map((product) => (
-                    <option key={product.id} value={product.id}>
-                      {product.name} (+{money(product.price)})
-                    </option>
-                  ))}
-                </select>
-                <p>A bebida é adicionada como um item separado na sacola.</p>
-              </div>
+              <DrinkPicker drinks={drinks} value={drinkId} onChange={setDrinkId} />
               {step < 3 ? (
                 <button className={styles.next} onClick={() => navigate(step + 1)}>
                   Próximo: {builderSteps[step + 1]} <Icon name="arrow-right" size={17} />

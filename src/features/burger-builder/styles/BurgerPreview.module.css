@@ -16,20 +16,7 @@
   height: auto;
   z-index: 1;
 }
-.orbit {
-  position: absolute;
-  width: 82%;
-  aspect-ratio: 1;
-  border: 1px solid #f7efdf0b;
-  border-radius: 50%;
-}
-.orbit::after {
-  content: '';
-  position: absolute;
-  inset: 30px;
-  border: 1px dashed #f7efdf0b;
-  border-radius: 50%;
-}
+
 .corner {
   position: absolute;
   top: 23px;
@@ -80,8 +67,7 @@
   border-radius: 0;
 }
 .compact .corner,
-.compact .caption,
-.compact .orbit {
+.compact .caption {
   display: none;
 }
 .compact .svg {

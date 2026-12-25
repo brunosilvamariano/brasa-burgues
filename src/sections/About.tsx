@@ -9,10 +9,10 @@ export function About() {
         <Reveal className={styles.visual}>
           <Image
             src="/images/combos/combo-47.webp"
-            alt="Uma combinação de hambúrguer clássico, batatas fritas e refrigerante."
+            alt="Uma combinação de hambúrguer clássico, batatas fritas e refrigerante em lata."
             width={1200}
             height={1200}
-            sizes="(max-width:420px) calc(100vw - 40px), (max-width:800px) 360px, 420px"
+            sizes="(max-width:460px) calc(100vw - 40px), (max-width:800px) 420px, 520px"
           />
           <span className={styles.stamp}>
             BOM DE VER.
