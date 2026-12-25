@@ -2,22 +2,21 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useCart } from './CartProvider';
+import { whatsappOrderUrl } from '@/lib/whatsapp';
 import { money } from '@/lib/pricing';
 import { QuantityControl } from '@/components/ui/QuantityControl';
 import { Icon } from '@/components/ui/Icon';
 import styles from './CartDrawer.module.css';
 export function CartDrawer() {
-  const { open, setOpen, items, total, count, remove, changeQuantity, clear } = useCart();
+  const { open, setOpen, items, total, count, remove, changeQuantity } = useCart();
   const ref = useRef<HTMLDialogElement>(null);
-  const [review, setReview] = useState(false),
-    [simulated, setSimulated] = useState(false);
+  const [review, setReview] = useState(false);
   useEffect(() => {
     const dialog = ref.current;
     if (open && !dialog?.open) dialog?.showModal();
     else if (!open && dialog?.open) dialog.close();
     if (!open) {
       setReview(false);
-      setSimulated(false);
     }
   }, [open]);
   return (
@@ -36,7 +35,7 @@ export function CartDrawer() {
           <div>
             <p>SUAS ESCOLHAS, JUNTINHAS.</p>
             <h2 id="cart-title">
-              {simulated ? 'Tudo combinado.' : review ? 'Seu resumo.' : 'Sua sacola.'}
+              {review ? 'Seu resumo.' : 'Sua sacola.'}
               <span>{count.toString().padStart(2, '0')}</span>
             </h2>
           </div>
@@ -48,27 +47,7 @@ export function CartDrawer() {
             <Icon name="close" />
           </button>
         </div>
-        {simulated ? (
-          <div className={styles.success}>
-            <span>
-              <Icon name="circle-check" size={52} />
-            </span>
-            <h3>Deu até fome.</h3>
-            <p>
-              Você concluiu a simulação da Brasa 47. Nenhum pedido foi enviado e nenhum pagamento
-              foi realizado.
-            </p>
-            <button
-              className="button"
-              onClick={() => {
-                clear();
-                setOpen(false);
-              }}
-            >
-              Voltar para a Brasa <Icon name="arrow-right" size={18} />
-            </button>
-          </div>
-        ) : items.length === 0 ? (
+        {items.length === 0 ? (
           <div className={styles.empty}>
             <Icon name="shopping-bag" size={52} />
             <h3>Falta a primeira mordida.</h3>
@@ -123,8 +102,8 @@ export function CartDrawer() {
                 <div className={styles.demo}>
                   <Icon name="info" size={19} />
                   <p>
-                    <strong>Uma experiência de portfólio.</strong> Esta hamburgueria é fictícia. A
-                    conclusão apenas demonstra o fluxo, sem cobrança ou envio.
+                    <strong>Confira seu pedido.</strong> O WhatsApp abrirá com os itens escolhidos.
+                    Envie a mensagem para confirmar disponibilidade, entrega e pagamento.
                   </p>
                 </div>
               ) : null}
@@ -132,17 +111,17 @@ export function CartDrawer() {
                 <span>Subtotal</span>
                 <strong>{money(total)}</strong>
               </div>
-              <p className={styles.fine}>
-                Valores ilustrativos. Sem entrega ou pagamento nesta demonstração.
-              </p>
+              <p className={styles.fine}>Entrega e pagamento serão combinados pelo WhatsApp.</p>
               {review ? (
                 <>
-                  <button
+                  <a
                     className={`button ${styles.checkout}`}
-                    onClick={() => setSimulated(true)}
+                    href={whatsappOrderUrl(items)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    Concluir simulação <Icon name="check" size={19} />
-                  </button>
+                    Continuar no WhatsApp <Icon name="arrow-right" size={19} />
+                  </a>
                   <button className={styles.back} onClick={() => setReview(false)}>
                     Voltar à sacola
                   </button>

@@ -60,7 +60,7 @@ export function Hero() {
           <span>
             <Icon name="flame" size={18} /> Muito mais personalidade
           </span>
-          <span className={styles.demo}>Marca fictícia · Experimente a demonstração</span>
+          <span className={styles.demo}>Monte seu burger · Peça pelo WhatsApp</span>
         </div>
       </div>
     </section>

@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:4180'),
   title: 'Brasa 47 — Smash do seu jeito',
   description:
-    'Conheça os burgers da Brasa 47 e monte sua combinação. Uma experiência interativa de hamburgueria, criada para o portfólio da Clarideias Digitais.',
+    'Conheça os burgers da Brasa 47 e monte sua combinação. Escolha seus ingredientes e faça seu pedido pelo WhatsApp.',
   robots: { index: false, follow: false },
   icons: { icon: '/brand/favicon.svg', apple: '/brand/icon-180.png' },
   openGraph: {
     title: 'Brasa 47 — Smash do seu jeito',
-    description: 'Seu burger. Suas regras. Projeto demonstrativo da Clarideias Digitais.',
+    description: 'Seu burger. Suas regras. Monte sua combinação e peça pelo WhatsApp.',
     images: [
       {
         url: '/images/hero/hero-desktop.webp',

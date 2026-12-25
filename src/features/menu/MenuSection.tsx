@@ -50,9 +50,7 @@ export function MenuSection() {
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
-        <p className={styles.disclaimer}>
-          Cardápio e valores ilustrativos. Este é um projeto de portfólio.
-        </p>
+        <p className={styles.disclaimer}>Escolha seu favorito e confira o pedido na sacola.</p>
       </div>
     </section>
   );

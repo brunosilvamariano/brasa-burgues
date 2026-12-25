@@ -34,8 +34,8 @@ export function Footer() {
           <span>SEU JEITO.</span>
         </div>
         <div className={styles.bottom}>
-          <span>Brasa 47 · Marca fictícia para portfólio.</span>
-          <span>Fotos conceituais. Pedidos e valores demonstrativos.</span>
+          <span>Brasa 47 · Smash do seu jeito.</span>
+          <span>Pedidos pelo WhatsApp.</span>
           <a href="#inicio">Voltar ao topo ↑</a>
         </div>
       </div>

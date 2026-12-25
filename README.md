@@ -1,6 +1,6 @@
 # Brasa 47 — Smash do seu jeito
 
-Site de hamburgueria fictícia para o portfólio da Clarideias Digitais. Next.js (App Router), React e TypeScript. Recursos visuais locais; sem CDN, fontes remotas, biblioteca de animação externa ou serviço de pedidos.
+Site Brasa 47 desenvolvido pela Clarideias Digitais. Next.js (App Router), React e TypeScript. Recursos visuais locais; sem CDN, fontes remotas, biblioteca de animação externa com pedidos pelo WhatsApp.
 
 ## Executar
 
@@ -24,11 +24,11 @@ npm start
 
 ## Funcionalidades
 
-- Cardápio filtrável por categoria, com preços demonstrativos.
+- Cardápio filtrável por categoria, com preços configurados no catálogo.
 - Montador com pão, proteína, quantidade, extras e molho.
 - Prévia ilustrada em camadas, preço em centavos e modo de camadas separadas.
 - Carrinho com quantidades, remoção, subtotal e persistência local versionada.
-- Resumo e conclusão de simulação: nenhum pedido é enviado e nenhum pagamento é realizado.
+- Revisão do pedido e abertura do WhatsApp com itens, ingredientes, quantidades e valores. O cliente precisa enviar a mensagem.
 - Interface responsiva; navegação por teclado; diálogo nativo com Escape; mensagens de status; suporte a movimento reduzido.
 
 ## Organização
@@ -61,6 +61,8 @@ licenses/                      Licenças dos recursos
 - Animações: `src/animations/`; estilos de cada componente ficam em seu `.module.css`.
 - Persistência: `src/lib/cart.ts`, chave local `brasa47-cart-v1`. Nomes e preços são reconstruídos do catálogo, sem confiar nos valores salvos.
 
-As fotos são conceituais e o montador é ilustrado. Não há endereço, loja real, WhatsApp, autenticação, frete ou pagamento configurados. O armazenamento local é opcional: se indisponível, a sacola continua funcionando na sessão.
+## Configuração local
 
-O projeto fica com `noindex` por ser demonstração fictícia. Ao transformar em uma operação real, definir domínio, metadados, informações comerciais e integrações, revisar dados de alergênicos e implementar validação do pedido no servidor. Não alterar o rótulo de demonstração sem concluir essa etapa.
+O arquivo .env já está configurado nesta máquina. NEXT_PUBLIC_WHATSAPP_NUMBER=5547991597258 define o destinatário. NEXT_PUBLIC_SITE_URL=http://localhost:4180 é o endereço local; troque pelo domínio efetivo ao publicar e gere um novo build. O .env permanece fora do Git; .env.example documenta a configuração.
+
+O atendimento confirma disponibilidade, entrega e pagamento pelo WhatsApp. O site não cobra, não calcula frete e não confirma automaticamente pedidos. Os preços devem ser conferidos pelo atendimento. As fotos e o montador são representações visuais. A indexação permanece desativada até definir o domínio.

@@ -56,7 +56,7 @@ export function BurgerPreview({
       </svg>
       <div className={styles.caption}>
         <span className={styles.smallDot} />
-        <span>Visual ilustrativo. Personalidade de verdade.</span>
+        <span>Sua combinação, camada por camada.</span>
       </div>
     </div>
   );

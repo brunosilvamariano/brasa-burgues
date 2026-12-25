@@ -19,7 +19,7 @@ export function About() {
             <br />
             MELHOR DE
             <br />
-            IMAGINAR.
+            SABOREAR.
           </span>
         </Reveal>
         <Reveal>
@@ -46,10 +46,10 @@ export function About() {
             </span>
           </div>
           <div className={styles.portfolio}>
-            <span>UM PROJETO DA CLARIDEIAS DIGITAIS</span>
+            <span>DO SEU JEITO, ATÉ O ÚLTIMO MOLHO</span>
             <p>
-              Hamburgueria fictícia, experiência de verdade. Este site é um estudo de design e
-              desenvolvimento para portfólio, com fotos conceituais e pedidos simulados.
+              Escolha seus ingredientes, revise sua sacola e continue pelo WhatsApp para combinar os
+              detalhes do pedido.
             </p>
           </div>
         </Reveal>

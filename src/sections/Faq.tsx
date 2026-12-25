@@ -5,8 +5,8 @@ const items = [
     a: 'Escolha pão, proteína, extras e molho. A ilustração e o preço mudam conforme sua seleção. Você pode separar as camadas para ver os ingredientes e adicionar sua combinação à sacola.',
   },
   {
-    q: 'Posso fazer um pedido de verdade?',
-    a: 'Não. A Brasa 47 é uma marca fictícia criada para o portfólio da Clarideias Digitais. O carrinho e o resumo demonstram a experiência, sem enviar pedidos ou realizar cobranças.',
+    q: 'Como finalizo meu pedido?',
+    a: 'Revise os itens na sacola e toque em Continuar no WhatsApp. Envie a mensagem para confirmar disponibilidade, entrega e pagamento.',
   },
   {
     q: 'Minha sacola fica salva?',
@@ -14,7 +14,7 @@ const items = [
   },
   {
     q: 'O burger de grão-de-bico é vegano?',
-    a: 'O Verde da Casa usa um disco de grão-de-bico, mas este cardápio é conceitual. Não há validação de ingredientes, alergênicos ou preparo para fazer uma alegação de produto vegano.',
+    a: 'O Verde da Casa usa um disco de grão-de-bico. Consulte o atendimento sobre os demais ingredientes, alergênicos e condições de preparo antes de pedir.',
   },
 ];
 export function Faq() {
