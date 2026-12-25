@@ -1,108 +1,108 @@
 .card {
   border: 1px solid var(--line-light);
-  border-radius: 20px;
-  overflow: hidden;
+  border-radius: 18px;
   background: #fff9ed;
   display: flex;
-  flex-direction: column;
-  transition:
-    transform 0.25s var(--ease),
-    box-shadow 0.25s;
-}
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px #281e1310;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px;
 }
 .image {
   position: relative;
-  aspect-ratio: 1.25;
+  width: 144px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
   background: var(--coal);
   overflow: hidden;
+  border-radius: 12px;
 }
 .image img {
   object-fit: cover;
-  transition: transform 0.6s var(--ease);
-}
-.card:hover .image img {
-  transform: scale(1.035);
-}
-.badge {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  z-index: 1;
-  background: var(--cream);
-  color: var(--coal);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 7px 11px;
-  border-radius: 7px;
-  font-weight: 700;
 }
 .body {
-  padding: 24px;
+  min-width: 0;
   flex: 1;
-  display: flex;
-  flex-direction: column;
+}
+.badge {
+  display: inline-block;
+  color: var(--ember-dark);
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
 }
 .body h3 {
-  font-size: 29px;
-  margin-bottom: 12px;
+  font-size: 25px;
+  margin-bottom: 10px;
 }
 .body p {
   color: #6c5e50;
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 67px;
+  font-size: 15px;
+  line-height: 1.55;
 }
 .bottom {
-  margin-top: 23px;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 .price {
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 .add {
   display: grid;
   place-items: center;
-  width: 47px;
-  height: 47px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   background: var(--ember);
   color: var(--coal);
   border: none;
-  border-radius: 50%;
-  transition:
-    transform 0.2s,
-    background 0.2s;
+  border-radius: 12px;
 }
 .add:hover {
-  background: #ff8053;
-  transform: rotate(90deg);
+  background: var(--ember-hover);
 }
-@media (max-width: 600px) {
-  .image {
-    aspect-ratio: 1.35;
-  }
-  .body {
-    padding: 22px;
-  }
-  .body p {
-    min-height: 0;
-  }
-  .body h3 {
-    font-size: 28px;
-  }
-}
-
 .drinkImage {
   background: #eee2d0;
 }
 .drinkImage img {
   object-fit: contain;
-  padding: 22px;
+  padding: 12px;
+}
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+    gap: 16px;
+    border-radius: 14px;
+  }
+  .image {
+    width: 104px;
+  }
+  .body h3 {
+    font-size: 22px;
+  }
+  .body p {
+    font-size: 14px;
+  }
+  .price {
+    font-size: 20px;
+  }
+}
+@media (max-width: 420px) {
+  .card {
+    padding: 14px;
+    gap: 12px;
+  }
+  .image {
+    width: 88px;
+  }
+  .body h3 {
+    font-size: 21px;
+  }
 }

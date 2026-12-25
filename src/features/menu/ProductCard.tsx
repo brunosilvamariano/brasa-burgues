@@ -10,15 +10,15 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className={styles.card}>
       <div className={`${styles.image} ${product.category === 'drinks' ? styles.drinkImage : ''}`}>
-        {product.badge ? <span className={styles.badge}>{product.badge}</span> : null}
         <Image
           src={product.image}
           alt={product.alt}
           fill
-          sizes="(max-width:600px) 90vw, (max-width:900px) 45vw, 30vw"
+          sizes="(max-width:420px) 88px, (max-width:600px) 104px, 144px"
         />
       </div>
       <div className={styles.body}>
+        {product.badge ? <span className={styles.badge}>{product.badge}</span> : null}
         <h3>{product.name}</h3>
         <p>{product.description}</p>
         <div className={styles.bottom}>

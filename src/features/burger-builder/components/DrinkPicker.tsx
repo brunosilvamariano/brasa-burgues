@@ -69,6 +69,8 @@ export function DrinkPicker({
         {model.open && (
           <div
             className={styles.list}
+            data-side={model.placement.side}
+            style={{ maxHeight: model.placement.height }}
             role="listbox"
             id={id + '-list'}
             aria-labelledby={id + '-label'}

@@ -1,8 +1,9 @@
 'use client';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 export function useDrinkSelect(ids: string[], value: string, onChange: (id: string) => void) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [placement, setPlacement] = useState({ side: 'bottom', height: 280 });
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -16,6 +17,38 @@ export function useDrinkSelect(ids: string[], value: string, onChange: (id: stri
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
   }
+  useLayoutEffect(() => {
+    if (!open) return;
+    function position() {
+      const rect = trigger.current?.getBoundingClientRect();
+      if (!rect) return;
+      const view = window.visualViewport;
+      const top =
+        (view?.offsetTop ?? 0) +
+        (document.querySelector('header')?.getBoundingClientRect().height ?? 0) +
+        12;
+      const bottom =
+        (view?.offsetTop ?? 0) +
+        (view?.height ?? window.innerHeight) -
+        (window.innerWidth <= 760 ? 88 : 16);
+      const below = bottom - rect.bottom - 6;
+      const above = rect.top - top - 6;
+      const side = below >= 200 || below >= above ? 'bottom' : 'top';
+      const height = Math.max(54, Math.min(280, Math.floor(side === 'bottom' ? below : above)));
+      setPlacement((previous) =>
+        previous.side === side && previous.height === height ? previous : { side, height },
+      );
+    }
+    position();
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    window.visualViewport?.addEventListener('resize', position);
+    return () => {
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+      window.visualViewport?.removeEventListener('resize', position);
+    };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     function outside(event: PointerEvent) {
@@ -25,8 +58,13 @@ export function useDrinkSelect(ids: string[], value: string, onChange: (id: stri
     return () => document.removeEventListener('pointerdown', outside);
   }, [open]);
   useEffect(() => {
-    if (open)
-      list.current?.children[active]?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    const menu = list.current,
+      option = menu?.children[active] as HTMLElement | undefined;
+    if (open && menu && option) {
+      if (option.offsetTop < menu.scrollTop) menu.scrollTop = option.offsetTop;
+      else if (option.offsetTop + option.offsetHeight > menu.scrollTop + menu.clientHeight)
+        menu.scrollTop = option.offsetTop + option.offsetHeight - menu.clientHeight;
+    }
   }, [open, active]);
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -49,5 +87,5 @@ export function useDrinkSelect(ids: string[], value: string, onChange: (id: stri
       setActive(event.key === 'Home' ? 0 : ids.length - 1);
     }
   }
-  return { open, active, root, trigger, list, show, choose, setOpen, onKeyDown };
+  return { placement, open, active, root, trigger, list, show, choose, setOpen, onKeyDown };
 }
