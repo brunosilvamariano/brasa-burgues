@@ -62,7 +62,9 @@ export function CartDrawer() {
             <div className={styles.list}>
               {items.map((item) => (
                 <article className={styles.item} key={item.key}>
-                  <div className={styles.itemImage}>
+                  <div
+                    className={`${styles.itemImage} ${item.image.startsWith('/images/drinks/') ? styles.drinkImage : ''}`}
+                  >
                     {item.selection ? (
                       <BurgerPreview selection={item.selection} exploded={false} compact />
                     ) : (

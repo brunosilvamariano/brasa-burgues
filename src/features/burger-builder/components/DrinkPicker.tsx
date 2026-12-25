@@ -27,7 +27,7 @@ export function DrinkPicker({
     return (
       <>
         {option.image ? (
-          <Image src={option.image} alt="" width={48} height={48} />
+          <Image src={option.image} alt="" width={34} height={40} />
         ) : (
           <span className={styles.none} aria-hidden="true">
             <Icon name="burger" size={22} />

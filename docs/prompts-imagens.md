@@ -17,3 +17,6 @@ Originais PNG preservados separadamente das conversões locais para WebP.
 
 ## Atualização de bebidas
 Ferramenta integrada image_gen. Fotos de produto em fundo carvão, luz lateral quente: latas 350 ml de cola, guaraná e laranja; garrafas PET 500 ml de água sem gás e com gás. Sem copos. Combo editado para substituir exclusivamente o copo por lata vermelha. Exportados como WebP em public/images/drinks/ e public/images/combos/combo-47.webp.
+
+## Bebidas em PNG transparente
+Edição pela ferramenta integrada image_gen: remover fundo, mesa e divisórias da prancha de cinco bebidas, preservar embalagens e ordem; clarear sombreamento e bordas para uso em fundo creme; saída com alpha real. Recortes locais em public/images/drinks/*.png, canal alpha validado.

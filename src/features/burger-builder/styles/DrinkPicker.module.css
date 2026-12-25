@@ -1,21 +1,21 @@
 .picker {
   position: relative;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 }
 .label {
   display: block;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 800;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  padding: 10px 14px;
-  min-height: 72px;
+  padding: 6px 12px;
+  min-height: 56px;
   border: 1px solid #bba78e;
   border-radius: 12px;
   background: #fff9ed;
@@ -32,17 +32,17 @@
 .option {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 .selected img,
 .option img,
 .none {
-  width: 48px;
-  height: 48px;
+  width: 34px;
+  height: 40px;
   border-radius: 8px;
   flex-shrink: 0;
-  object-fit: cover;
+  object-fit: contain;
 }
 .none {
   display: grid;
@@ -81,7 +81,7 @@
   left: 0;
   right: 0;
   z-index: 20;
-  max-height: 310px;
+  max-height: 280px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-behavior: auto;
@@ -94,8 +94,8 @@
   scrollbar-color: #bba78e #fff9ed;
 }
 .option {
-  min-height: 68px;
-  padding: 8px;
+  min-height: 54px;
+  padding: 6px 8px;
   border-radius: 8px;
   cursor: pointer;
 }

@@ -9,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
   const { addProduct } = useCart();
   return (
     <article className={styles.card}>
-      <div className={styles.image}>
+      <div className={`${styles.image} ${product.category === 'drinks' ? styles.drinkImage : ''}`}>
         {product.badge ? <span className={styles.badge}>{product.badge}</span> : null}
         <Image
           src={product.image}

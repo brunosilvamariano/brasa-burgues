@@ -56,7 +56,7 @@ export const products: Product[] = [
     category: 'drinks',
     price: 890,
     description: 'Refrigerante cola em lata de 350 ml.',
-    image: '/images/drinks/refrigerante-cola.webp',
+    image: '/images/drinks/refrigerante-cola.png',
     alt: 'Lata vermelha de refrigerante cola.',
   },
   {
@@ -65,7 +65,7 @@ export const products: Product[] = [
     category: 'drinks',
     price: 890,
     description: 'Refrigerante guaraná em lata de 350 ml.',
-    image: '/images/drinks/refrigerante-guarana.webp',
+    image: '/images/drinks/refrigerante-guarana.png',
     alt: 'Lata verde de refrigerante guaraná.',
   },
   {
@@ -74,7 +74,7 @@ export const products: Product[] = [
     category: 'drinks',
     price: 890,
     description: 'Refrigerante de laranja em lata de 350 ml.',
-    image: '/images/drinks/refrigerante-laranja.webp',
+    image: '/images/drinks/refrigerante-laranja.png',
     alt: 'Lata de refrigerante de laranja.',
   },
   {
@@ -83,7 +83,7 @@ export const products: Product[] = [
     category: 'drinks',
     price: 500,
     description: 'Água mineral sem gás em garrafa de 500 ml.',
-    image: '/images/drinks/agua-sem-gas.webp',
+    image: '/images/drinks/agua-sem-gas.png',
     alt: 'Garrafa de água sem gás com tampa azul.',
   },
   {
@@ -92,7 +92,7 @@ export const products: Product[] = [
     category: 'drinks',
     price: 600,
     description: 'Água mineral com gás em garrafa de 500 ml.',
-    image: '/images/drinks/agua-com-gas.webp',
+    image: '/images/drinks/agua-com-gas.png',
     alt: 'Garrafa de água com gás com tampa verde.',
   },
 ];

@@ -98,3 +98,11 @@
     font-size: 28px;
   }
 }
+
+.drinkImage {
+  background: #eee2d0;
+}
+.drinkImage img {
+  object-fit: contain;
+  padding: 22px;
+}

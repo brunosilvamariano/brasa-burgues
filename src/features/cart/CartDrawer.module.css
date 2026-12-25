@@ -237,3 +237,10 @@
     font-size: 11px;
   }
 }
+
+.drinkImage {
+  background: #eee2d0;
+}
+.drinkImage img {
+  padding: 8px;
+}
