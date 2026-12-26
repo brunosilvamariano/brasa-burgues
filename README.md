@@ -62,6 +62,7 @@ licenses/                      Licenças dos recursos
 - Cálculo do burger: `src/lib/pricing.ts`. Valores em centavos inteiros; preço do cardápio e preço de montagem são independentes.
 - Fotos do montador e áreas de cada ingrediente: `src/data/ingredientPhotos.ts`. As folhas fotográficas ficam em `public/images/ingredients/` e `public/images/hero/`; os prompts estão em `docs/builder-photo-art.md` e `docs/hero-layer-art.md`.
 - Cores e medidas globais: `src/styles/tokens.css`.
+- Compartilhamento: `src/app/layout.tsx`; imagem fornecida em `public/images/social/brasa47-share.png`. Metadados Open Graph e Twitter usam endereço público em produção, mesmo quando uma variável local aponta para localhost.
 - Tipografia local: `src/styles/fonts.css`.
 - Animações: `src/animations/`; estilos de cada componente ficam em seu `.module.css`.
 - Rascunho do montador: `src/features/burger-builder/hooks/useBurgerBuilder.ts`, chave local `brasa47-builder-v1`; composição validada antes de restaurar e preços recalculados pelo catálogo. Não lê nem modifica a sacola. Sem armazenamento disponível, continua funcionando sem salvar.

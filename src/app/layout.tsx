@@ -1,8 +1,27 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '@/styles/globals.css';
+
+const productionUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'brasaburgues.vercel.app'}`;
+const configuredUrl = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NODE_ENV === 'production' ? productionUrl : 'http://localhost:4180'),
+);
+// Local .env values must never leak into a published social preview.
+const publicUrl =
+  process.env.NODE_ENV === 'production' &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(configuredUrl.hostname)
+    ? new URL(productionUrl)
+    : configuredUrl;
+const shareImage = {
+  url: '/images/social/brasa47-share.png',
+  width: 3840,
+  height: 1778,
+  type: 'image/png',
+  alt: 'Brasa 47 — Seu burger. Suas regras. Hambúrguer artesanal com cheddar e picles.',
+};
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:4180'),
+  metadataBase: publicUrl,
   title: 'Brasa 47 — Smash do seu jeito',
   description:
     'Conheça os burgers da Brasa 47 e monte sua combinação. Escolha seus ingredientes e faça seu pedido pelo WhatsApp.',
@@ -11,16 +30,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Brasa 47 — Smash do seu jeito',
     description: 'Seu burger. Suas regras. Monte sua combinação e peça pelo WhatsApp.',
-    images: [
-      {
-        url: '/images/hero/hero-desktop.webp',
-        width: 1536,
-        height: 1024,
-        alt: 'Hambúrguer Brasa 47 com cheddar e picles.',
-      },
-    ],
+    url: '/',
+    siteName: 'Brasa 47',
+    images: [shareImage],
     locale: 'pt_BR',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Brasa 47 — Smash do seu jeito',
+    description: 'Seu burger. Suas regras. Monte sua combinação e peça pelo WhatsApp.',
+    images: [shareImage],
   },
 };
 export const viewport: Viewport = { themeColor: '#171513' };
