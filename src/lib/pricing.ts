@@ -24,7 +24,10 @@ export function describeBurger(s: BurgerSelection): string {
 export function selectionKey(s: BurgerSelection): string {
   return `custom:${s.bread}:${s.protein}:${s.proteinCount}:${extraOrder.map((id) => s.extras[id]).join('-')}:${s.sauce}`;
 }
-export function normalizeSelection(value: unknown): BurgerSelection | null {
+export function normalizeSelection(
+  value: unknown,
+  { allowEmptyProtein = false }: { allowEmptyProtein?: boolean } = {},
+): BurgerSelection | null {
   if (!value || typeof value !== 'object') return null;
   const s = value as Record<string, unknown>;
   if (
@@ -32,7 +35,7 @@ export function normalizeSelection(value: unknown): BurgerSelection | null {
     !['smash-beef', 'chickpea-patty'].includes(String(s.protein)) ||
     !['house-sauce', 'herb-sauce', 'none'].includes(String(s.sauce)) ||
     !Number.isInteger(s.proteinCount) ||
-    Number(s.proteinCount) < 1 ||
+    Number(s.proteinCount) < (allowEmptyProtein ? 0 : 1) ||
     Number(s.proteinCount) > 2 ||
     !s.extras ||
     typeof s.extras !== 'object'

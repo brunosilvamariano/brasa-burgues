@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useBurgerBuilder } from '../hooks/useBurgerBuilder';
 import { BurgerPreview } from './BurgerPreview';
 import { DrinkPicker } from './DrinkPicker';
@@ -13,9 +13,8 @@ import { Reveal } from '@/animations/Reveal';
 import styles from '../styles/BurgerBuilder.module.css';
 export function BurgerBuilder() {
   const model = useBurgerBuilder(),
-    { selection, step, setStep, exploded, setExploded, reset } = model;
+    { selection, step, setStep, exploded, setExploded, reset, drinkId, setDrinkId } = model;
   const { addCustom, addProduct } = useCart();
-  const [drinkId, setDrinkId] = useState('');
   const drinks = products.filter((product) => product.category === 'drinks');
   const drink = drinks.find((product) => product.id === drinkId);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -63,7 +62,6 @@ export function BurgerBuilder() {
               <button
                 onClick={() => {
                   reset();
-                  setDrinkId('');
                 }}
               >
                 <Icon name="rotate-ccw" size={17} /> Começar de novo

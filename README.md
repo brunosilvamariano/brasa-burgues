@@ -29,7 +29,9 @@ npm start
 - Montador com pão, proteína, quantidade, extras e molho.
 - Prévia fotográfica em camadas, preço em centavos e modo de camadas separadas.
 - Prévia compacta fixa no celular enquanto o cliente escolhe os ingredientes.
-- Reiniciar a montagem limpa o recheio e a bebida, mantendo apenas o pão.
+- A primeira visita inicia o montador apenas com pão, sem proteína, extras ou molho pré-selecionados.
+- A montagem em andamento, a bebida e a etapa ficam salvas neste navegador para continuar depois.
+- Reiniciar a montagem limpa o recheio e a bebida, mantendo apenas o pão, inclusive após recarregar.
 - Carrinho com quantidades, remoção, subtotal e persistência local versionada.
 - Revisão do pedido e abertura do WhatsApp com itens, ingredientes, quantidades e valores. O cliente precisa enviar a mensagem.
 - Interface responsiva; navegação por teclado; diálogo nativo com Escape; mensagens de status; suporte a movimento reduzido.
@@ -62,7 +64,8 @@ licenses/                      Licenças dos recursos
 - Cores e medidas globais: `src/styles/tokens.css`.
 - Tipografia local: `src/styles/fonts.css`.
 - Animações: `src/animations/`; estilos de cada componente ficam em seu `.module.css`.
-- Persistência: `src/lib/cart.ts`, chave local `brasa47-cart-v1`. Nomes e preços são reconstruídos do catálogo, sem confiar nos valores salvos.
+- Rascunho do montador: `src/features/burger-builder/hooks/useBurgerBuilder.ts`, chave local `brasa47-builder-v1`; composição validada antes de restaurar e preços recalculados pelo catálogo. Não lê nem modifica a sacola. Sem armazenamento disponível, continua funcionando sem salvar.
+- Persistência da sacola: `src/lib/cart.ts`, chave local `brasa47-cart-v1`. Nomes e preços são reconstruídos do catálogo, sem confiar nos valores salvos.
 
 ## Configuração local
 

@@ -118,9 +118,9 @@ export function defaultSelection(): BurgerSelection {
   return {
     bread: 'sesame-top',
     protein: 'smash-beef',
-    proteinCount: 1,
-    extras: { cheddar: 1, bacon: 0, lettuce: 0, tomato: 0, 'red-onion': 0, pickles: 1 },
-    sauce: 'house-sauce',
+    proteinCount: 0,
+    extras: { cheddar: 0, bacon: 0, lettuce: 0, tomato: 0, 'red-onion': 0, pickles: 0 },
+    sauce: 'none',
   };
 }
 export const builderSteps = ['Pão', 'Proteína', 'Extras', 'Molho'];
