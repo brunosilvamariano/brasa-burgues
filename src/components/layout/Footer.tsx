@@ -35,9 +35,9 @@ export function Footer() {
           >
             <span>Uma ideia da</span>
             <Image
-              src="/brand/clarideias-digital.png"
-              width={2172}
-              height={724}
+              src="/brand/clarideias-digitais-white.png"
+              width={512}
+              height={118}
               sizes="140px"
               alt="Clarideias Digitais"
               className={styles.creditLogo}
