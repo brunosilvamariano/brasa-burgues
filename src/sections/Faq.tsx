@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon';
 import styles from './Faq.module.css';
 const items = [
   {
@@ -21,17 +22,24 @@ export function Faq() {
   return (
     <section className={styles.section} aria-labelledby="faq-title">
       <div className={`container ${styles.grid}`}>
-        <div>
+        <div className={styles.intro}>
           <p className="eyebrow">Antes da primeira mordida</p>
-          <h2 id="faq-title">Tudo às claras.</h2>
+          <h2 id="faq-title">
+            Tudo às <span>claras.</span>
+          </h2>
           <p className={styles.note}>Uma boa experiência também responde às suas dúvidas.</p>
         </div>
         <div className={styles.items}>
-          {items.map(({ q, a }) => (
-            <details key={q}>
+          {items.map(({ q, a }, index) => (
+            <details key={q} name="brasa-faq">
               <summary>
-                {q}
-                <span aria-hidden="true">+</span>
+                <span className={styles.number} aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className={styles.question}>{q}</span>
+                <span className={styles.toggle} aria-hidden="true">
+                  <Icon name="plus" size={18} />
+                </span>
               </summary>
               <p>{a}</p>
             </details>

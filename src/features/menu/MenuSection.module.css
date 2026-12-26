@@ -1,5 +1,5 @@
 .section {
-  padding: 100px 0 96px;
+  padding: 40px 0 96px;
   background: var(--cream);
   color: var(--coal);
   border-radius: 36px 36px 0 0;
@@ -9,57 +9,152 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 40px;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.heading h2 {
+  font-size: clamp(34px, 3.6vw, 48px);
 }
 .heading .eyebrow {
   color: var(--ember-dark);
-  margin-bottom: 25px;
+  margin-bottom: 12px;
 }
 .heading > div > p {
-  margin-bottom: 24px;
+  margin-bottom: 12px;
   color: var(--ember-dark);
 }
 .heading > p {
   max-width: 310px;
-  font-size: 16px;
+  font-size: 15px;
   color: #716251;
   margin-bottom: 6px;
 }
+.categorySentinel {
+  height: 1px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+.categoryBar {
+  position: sticky;
+  top: var(--header);
+  z-index: 20;
+  height: 145px;
+  margin-bottom: 32px;
+  pointer-events: none;
+}
+.categorySurface {
+  --pinned-bar-height: 86px;
+  padding: 8px 0;
+  background: var(--cream);
+  pointer-events: auto;
+  transition: box-shadow 0.32s var(--ease);
+}
+.pinned .categorySurface {
+  box-shadow: 0 8px 18px #1715130c;
+}
+.pinned .filters button {
+  gap: 6px;
+  padding-block: 4px;
+}
+.pinned .categoryImage {
+  width: 40px;
+}
+.pinned .categoryLabel {
+  font-size: 11px;
+}
+.pinned .categoryDrink img {
+  padding: 6px;
+}
 .filters {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 38px 0 32px;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  max-width: 640px;
+  margin: 0 auto;
 }
 .filters button {
-  border: 1px solid #cfc1ac;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 132px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 12px;
   background: transparent;
   color: #675b4c;
-  border-radius: 30px;
-  padding: 11px 18px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 13px;
   transition:
-    background 0.2s,
-    color 0.2s;
+    gap 0.32s var(--ease),
+    padding 0.32s var(--ease);
 }
-.filters button span {
-  font-size: 10px;
-  opacity: 0.65;
-}
-.filters .active {
+.categoryImage {
+  position: relative;
+  display: block;
+  width: 88px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
   background: var(--coal);
-  border-color: var(--coal);
-  color: var(--cream);
+  transition:
+    width 0.34s var(--ease),
+    box-shadow 0.24s ease;
+}
+.categoryImage img {
+  object-fit: cover;
+}
+.categoryDrink {
+  background: #eee2d0;
+}
+.categoryDrink img {
+  object-fit: contain;
+  padding: 13px;
+  transition: padding 0.34s var(--ease);
+}
+.categoryLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition:
+    font-size 0.32s var(--ease),
+    color 0.24s ease;
+}
+.categoryCount {
+  color: #83735e;
+  font-size: 10px;
+  font-weight: 500;
+}
+.categoryShortName {
+  display: none;
+}
+.filters button:hover .categoryImage {
+  box-shadow:
+    0 0 0 3px var(--cream),
+    0 0 0 5px #d8c4a8;
+}
+.filters button.active .categoryImage {
+  box-shadow:
+    0 0 0 3px var(--cream),
+    0 0 0 5px var(--ember);
+}
+.filters .active .categoryLabel {
+  color: var(--coal);
+  font-weight: 750;
+}
+.filters .active .categoryCount {
+  color: var(--ember-dark);
 }
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 1280px;
   margin-inline: auto;
-  gap: 24px;
+  gap: 40px 48px;
 }
 .disclaimer {
   color: #7c6d5c;
@@ -73,34 +168,79 @@
   .heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 22px;
+    gap: 14px;
   }
   .heading > p {
     max-width: 440px;
   }
 }
 @media (max-width: 600px) {
+  .categorySurface {
+    --pinned-bar-height: 78px;
+  }
+  .categoryBar {
+    height: calc(clamp(52px, 16vw, 72px) + 54px);
+    margin-bottom: 20px;
+  }
+  .pinned .categoryImage {
+    width: 32px;
+  }
   .section {
-    padding: 68px 0;
+    padding: 24px 0 68px;
     border-radius: 26px 26px 0 0;
   }
   .grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 32px;
   }
   .filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    margin: 28px 0;
+    margin: 0 auto;
   }
   .filters button {
-    padding: 10px 14px;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 0;
     gap: 10px;
-    font-size: 12px;
+  }
+  .categoryImage {
+    width: clamp(52px, 16vw, 72px);
+  }
+  .categoryDrink img {
+    padding: 9px;
+  }
+  .categoryLabel {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .categoryCount {
+    font-size: 9px;
+  }
+  .categoryFullName {
+    display: none;
+  }
+  .categoryShortName {
+    display: inline;
+  }
+  .heading {
+    margin-bottom: 28px;
   }
   .heading > p {
-    font-size: 15px;
+    font-size: 14px;
   }
   .heading h2 {
-    font-size: 38px;
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categorySurface,
+  .filters button,
+  .categoryImage,
+  .categoryLabel,
+  .categoryDrink img {
+    transition: none;
   }
 }

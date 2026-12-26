@@ -23,9 +23,13 @@ npm start
 
 ## Funcionalidades
 
-- Cardápio filtrável por categoria, com preços configurados no catálogo.
+- Cardápio filtrável por categoria, com fotos circulares nas categorias e navegação fixa durante a rolagem.
+- Cards com quantidade editável na sacola e botões compactos no celular.
+- Hero fotográfico em camadas, com abertura suave pelo mouse ou pela rolagem.
 - Montador com pão, proteína, quantidade, extras e molho.
-- Prévia ilustrada em camadas, preço em centavos e modo de camadas separadas.
+- Prévia fotográfica em camadas, preço em centavos e modo de camadas separadas.
+- Prévia compacta fixa no celular enquanto o cliente escolhe os ingredientes.
+- Reiniciar a montagem limpa o recheio e a bebida, mantendo apenas o pão.
 - Carrinho com quantidades, remoção, subtotal e persistência local versionada.
 - Revisão do pedido e abertura do WhatsApp com itens, ingredientes, quantidades e valores. O cliente precisa enviar a mensagem.
 - Interface responsiva; navegação por teclado; diálogo nativo com Escape; mensagens de status; suporte a movimento reduzido.
@@ -54,6 +58,7 @@ licenses/                      Licenças dos recursos
 - Produtos e valores: `src/data/catalog.ts`.
 - Ingredientes, limites e preço base: `src/data/ingredients.ts`.
 - Cálculo do burger: `src/lib/pricing.ts`. Valores em centavos inteiros; preço do cardápio e preço de montagem são independentes.
+- Fotos do montador e áreas de cada ingrediente: `src/data/ingredientPhotos.ts`. As folhas fotográficas ficam em `public/images/ingredients/` e `public/images/hero/`; os prompts estão em `docs/builder-photo-art.md` e `docs/hero-layer-art.md`.
 - Cores e medidas globais: `src/styles/tokens.css`.
 - Tipografia local: `src/styles/fonts.css`.
 - Animações: `src/animations/`; estilos de cada componente ficam em seu `.module.css`.

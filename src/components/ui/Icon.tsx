@@ -14,7 +14,12 @@ export type IconName =
   | 'burger'
   | 'info'
   | 'clock'
-  | 'circle-check';
+  | 'circle-check'
+  | 'sliders'
+  | 'menu-book'
+  | 'layers'
+  | 'rotate-ccw'
+  | 'cup';
 export function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   const style = {
     '--icon-url': `url(/icons/interface/${name}.svg)`,

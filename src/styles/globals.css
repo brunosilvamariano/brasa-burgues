@@ -167,7 +167,8 @@ legend {
 }
 @media (max-width: 760px) {
   :root {
-    --header: 78px;
+    --header: 68px;
+    --header-height: 68px;
   }
   .container {
     width: calc(100% - 40px);

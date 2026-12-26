@@ -2,38 +2,19 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #171310;
-}
-.visual {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-.visual picture,
-.visual img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.visual img {
-  object-fit: cover;
-  object-position: center 55%;
-}
-.visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #171513 0%, #171513e8 21%, #1715134d 48%, transparent 80%);
+  background: radial-gradient(ellipse at 80% 45%, #51301b42, transparent 58%), #171310;
 }
 .content {
   position: relative;
-  min-height: 690px;
+  min-height: 740px;
   display: flex;
   align-items: center;
 }
 .text {
   padding: 66px 0 86px;
   max-width: 600px;
+  position: relative;
+  z-index: 2;
 }
 .label {
   color: var(--ember);
@@ -86,7 +67,8 @@
 .sticker {
   position: absolute;
   right: 0;
-  top: 44px;
+  top: 28px;
+  z-index: 3;
   width: 130px;
   height: 130px;
   border: 1px solid #c9bba84d;
@@ -131,9 +113,6 @@
   font-size: 10px;
 }
 @media (min-width: 1600px) {
-  .visual img {
-    object-position: center 60%;
-  }
   .content {
     min-height: 760px;
   }
@@ -157,9 +136,6 @@
   .demo {
     max-width: 150px;
     text-align: right;
-  }
-  .visual img {
-    object-position: 60% center;
   }
 }
 @media (max-width: 600px) {
@@ -201,12 +177,6 @@
     font-size: 10px;
     margin-top: 22px;
   }
-  .visual img {
-    object-position: center bottom;
-  }
-  .visual::after {
-    background: linear-gradient(180deg, #171513 0%, #171513e8 30%, #17151322 58%, transparent 85%);
-  }
   .bottomInner {
     min-height: 74px;
     gap: 14px;
@@ -227,5 +197,44 @@
 @media (max-width: 600px) {
   .note {
     display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .content {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .text {
+    padding: 44px 0 0;
+    max-width: 100%;
+  }
+  .text h1 {
+    font-size: clamp(48px, 9.5vw, 72px);
+  }
+  .description {
+    max-width: 430px;
+  }
+  .sticker,
+  .note {
+    display: none;
+  }
+  .buttons {
+    gap: 14px;
+    margin-top: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .text h1 {
+    font-size: clamp(44px, 14vw, 58px);
+  }
+  .buttons > a:first-child {
+    font-size: 13px;
+    padding: 13px 18px;
+  }
+  .menuLink {
+    font-size: 12px;
+    padding: 12px;
   }
 }

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { IngredientPhoto } from './IngredientPhoto';
 import type { Bread, Protein, Sauce } from '@/types/catalog';
 import { extraOrder, ingredients } from '@/data/ingredients';
 import { money } from '@/lib/pricing';
@@ -26,7 +26,7 @@ export function IngredientPicker({ model }: { model: BuilderModel }) {
                 checked={selection.bread === id}
                 onChange={() => setBread(id)}
               />
-              <Image src={ingredients[id].image} width={100} height={40} alt="" />
+              <IngredientPhoto id={id} className={styles.photo} />
               <span>
                 <strong>{ingredients[id].name}</strong>
                 <small>Incluso na base</small>
@@ -43,20 +43,20 @@ export function IngredientPicker({ model }: { model: BuilderModel }) {
     return (
       <fieldset className={styles.field}>
         <legend>A estrela da sua combinação.</legend>
-        <p className={styles.hint}>Uma ou duas camadas? Você decide.</p>
+        <p className={styles.hint}>Escolha a proteína e quantas camadas vão no seu burger.</p>
         <div className={styles.choices}>
           {(['smash-beef', 'chickpea-patty'] as Protein[]).map((id) => (
             <label
               key={id}
-              className={`${styles.choice} ${selection.protein === id ? styles.selected : ''}`}
+              className={`${styles.choice} ${selection.protein === id && selection.proteinCount > 0 ? styles.selected : ''}`}
             >
               <input
                 type="radio"
                 name="protein"
-                checked={selection.protein === id}
+                checked={selection.protein === id && selection.proteinCount > 0}
                 onChange={() => setProtein(id)}
               />
-              <Image src={ingredients[id].image} width={100} height={40} alt="" />
+              <IngredientPhoto id={id} className={styles.photo} />
               <span>
                 <strong>{ingredients[id].name}</strong>
                 <small>{money(ingredients[id].price)} por camada</small>
@@ -72,7 +72,7 @@ export function IngredientPicker({ model }: { model: BuilderModel }) {
           <QuantityControl
             label="proteína"
             value={selection.proteinCount}
-            min={1}
+            min={0}
             max={2}
             onChange={setProteinCount}
           />
@@ -87,7 +87,7 @@ export function IngredientPicker({ model }: { model: BuilderModel }) {
         <div className={styles.extras}>
           {extraOrder.map((id) => (
             <div key={id} className={styles.extra}>
-              <Image src={ingredients[id].image} width={64} height={30} alt="" />
+              <IngredientPhoto id={id} className={styles.photo} />
               <span>
                 <strong>{ingredients[id].name}</strong>
                 <small>+ {money(ingredients[id].price)}</small>
@@ -124,7 +124,7 @@ export function IngredientPicker({ model }: { model: BuilderModel }) {
                 <Icon name="minus" size={28} />
               </span>
             ) : (
-              <Image src={ingredients[id].image} width={100} height={40} alt="" />
+              <IngredientPhoto id={id} className={styles.photo} />
             )}
             <span>
               <strong>{id === 'none' ? 'Sem molho' : ingredients[id].name}</strong>

@@ -11,6 +11,7 @@
   --line-light: #ded1bc;
   --radius: 24px;
   --container: 1280px;
-  --header: 100px;
+  --header: 76px;
+  --header-height: 76px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

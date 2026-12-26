@@ -1,15 +1,14 @@
 .card {
-  border: 1px solid var(--line-light);
-  border-radius: 18px;
-  background: #fff9ed;
+  border: 0;
+  background: transparent;
   display: flex;
   align-items: flex-start;
   gap: 24px;
-  padding: 24px;
+  padding: 0;
 }
 .image {
   position: relative;
-  width: 144px;
+  width: 184px;
   aspect-ratio: 1;
   flex-shrink: 0;
   background: var(--coal);
@@ -46,27 +45,78 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
 }
 .price {
+  color: #316449;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
 .add {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 144px;
+  min-height: 48px;
+  padding: 0 20px;
   flex-shrink: 0;
-  background: var(--ember);
-  color: var(--coal);
-  border: none;
-  border-radius: 12px;
+  background: var(--coal);
+  color: var(--cream);
+  border: 0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background 0.18s ease;
+}
+.add > span {
+  color: var(--ember);
 }
 .add:hover {
+  background: #342a23;
+}
+.quantity {
+  width: 144px;
+  min-width: 144px;
+  margin-left: auto;
+}
+.quantity > div {
+  justify-content: space-between;
+  height: 48px;
+  padding: 4px;
+  gap: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--coal);
+  color: var(--cream);
+}
+.quantity > div button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--cream);
+  transition: background 0.18s ease;
+}
+.quantity > div button:not(:disabled):hover {
+  background: #ffffff18;
+}
+.quantity > div button:last-child {
+  background: var(--ember);
+  color: var(--coal);
+}
+.quantity > div button:last-child:not(:disabled):hover {
   background: var(--ember-hover);
+}
+.quantity > div output {
+  min-width: 28px;
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .drinkImage {
   background: #eee2d0;
@@ -77,41 +127,82 @@
 }
 @media (max-width: 600px) {
   .card {
-    padding: 16px;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
     gap: 16px;
-    border-radius: 14px;
   }
   .image {
-    width: 104px;
+    width: 100%;
+    border-radius: 12px;
   }
-  .body h3 {
-    font-size: 22px;
+  .body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
-  .body p {
-    font-size: 14px;
-  }
-  .price {
-    font-size: 20px;
-  }
-}
-@media (max-width: 420px) {
-  .card {
-    padding: 14px;
-    gap: 12px;
-  }
-  .image {
-    width: 88px;
+  .badge {
+    font-size: 9px;
+    line-height: 1.4;
+    margin-bottom: 6px;
   }
   .body h3 {
     font-size: 21px;
+    line-height: 1.15;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+  }
+  .body p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+    gap: 10px;
+  }
+  .add,
+  .quantity {
+    width: 122px;
+    min-width: 0;
+    margin-left: 0;
+  }
+  .add {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .quantity > div {
+    height: 40px;
+    padding: 3px;
+  }
+  .quantity > div button {
+    width: 34px;
+    height: 34px;
+  }
+  .quantity > div output {
+    font-size: 13px;
+  }
+  .price {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+}
+@media (max-width: 360px) {
+  .card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .body h3 {
+    font-size: 19px;
   }
 }
 
 @media (min-width: 821px) {
-  .card {
-    gap: 20px;
-    padding: 20px;
-  }
   .body {
     display: flex;
     flex-direction: column;
@@ -126,12 +217,17 @@
   }
 }
 @media (min-width: 821px) and (max-width: 1100px) {
+  .add,
+  .quantity {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
   .image {
-    width: 112px;
+    width: 140px;
   }
   .card {
     gap: 16px;
-    padding: 18px;
   }
   .body h3 {
     font-size: 23px;

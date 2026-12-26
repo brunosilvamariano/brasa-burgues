@@ -1,4 +1,5 @@
-import { extraOrder, ingredients } from '@/data/ingredients';
+import { extraOrder } from '@/data/ingredients';
+import { ingredientPhotos } from '@/data/ingredientPhotos';
 import type { BurgerSelection } from '@/types/catalog';
 import styles from '../styles/BurgerPreview.module.css';
 export function BurgerPreview({
@@ -17,15 +18,32 @@ export function BurgerPreview({
     ...(selection.sauce === 'none' ? [] : [selection.sauce]),
     selection.bread,
   ];
-  let position = 0;
-  const layers = layerIds.map((id, i) => {
-    if (i) position -= ingredients[id].offset + (exploded ? 32 : 0);
-    return { id, position, key: `${id}-${layerIds.slice(0, i).filter((x) => x === id).length}` };
+  let previousTop = 0;
+  let previousHeight = 0;
+  let previousVisible = 0;
+  const layers = layerIds.map((id, index) => {
+    const photo = ingredientPhotos[id];
+    const height = (photo.height * 800) / 1024;
+    const top =
+      index === 0
+        ? -height
+        : exploded
+          ? previousTop - 24 - height
+          : previousTop + previousHeight - previousVisible - height;
+    previousTop = top;
+    previousHeight = height;
+    previousVisible = photo.visible;
+    return {
+      id,
+      photo,
+      top,
+      height,
+      key: id + '-' + layerIds.slice(0, index).filter((value) => value === id).length,
+    };
   });
-  const highest = position - 90,
-    lowest = 80,
-    midpoint = (highest + lowest) / 2,
-    scale = Math.min(1, 510 / (lowest - highest));
+  const highest = Math.min(...layers.map((layer) => layer.top));
+  const midpoint = highest / 2;
+  const scale = Math.min(1, 500 / -highest);
   return (
     <div className={`${styles.preview} ${compact ? styles.compact : ''}`}>
       <span className={styles.corner}>SUA COMBINAÇÃO</span>
@@ -35,22 +53,26 @@ export function BurgerPreview({
         aria-label={`Seu hambúrguer montado com ${layerIds.length} camadas`}
         className={styles.svg}
       >
-        <ellipse cx="400" cy="604" rx="230" ry="17" fill="#000" opacity=".2" />
+        <ellipse cx="400" cy="610" rx="230" ry="17" fill="#000" opacity=".2" />
         <g
           className="burger-assembly"
-          transform={`translate(400 352) scale(${scale}) translate(-400 ${-midpoint})`}
+          transform={`translate(400 340) scale(${scale}) translate(-400 ${-midpoint})`}
         >
-          {layers.map((l) => (
-            <g key={l.key} className="burger-layer">
-              <image
-                className="burger-layer-image"
-                href={ingredients[l.id].image}
-                x="0"
-                y="0"
-                width="800"
-                height="240"
-                style={{ transform: `translateY(${l.position - 120}px)` }}
-              />
+          {layers.map((layer) => (
+            <g key={layer.key} className="burger-layer">
+              <g className="burger-layer-image" style={{ transform: `translateY(${layer.top}px)` }}>
+                <svg
+                  x="0"
+                  y="0"
+                  width="800"
+                  height={layer.height}
+                  viewBox={`0 ${layer.photo.y} 1024 ${layer.photo.height}`}
+                  overflow="hidden"
+                  aria-hidden="true"
+                >
+                  <image href={layer.photo.src} width="1024" height="1536" />
+                </svg>
+              </g>
             </g>
           ))}
         </g>

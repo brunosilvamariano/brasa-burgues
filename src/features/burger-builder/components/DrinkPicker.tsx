@@ -30,7 +30,7 @@ export function DrinkPicker({
           <Image src={option.image} alt="" width={34} height={40} />
         ) : (
           <span className={styles.none} aria-hidden="true">
-            <Icon name="burger" size={22} />
+            <Icon name="cup" size={22} />
           </span>
         )}
         <span className={styles.text}>

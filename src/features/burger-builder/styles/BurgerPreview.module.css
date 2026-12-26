@@ -5,9 +5,11 @@
   aspect-ratio: 1.14;
   display: grid;
   place-items: center;
-  border: 1px solid #f7efdf15;
+  border: 1px solid #f7efdf12;
   border-radius: 24px;
-  background: radial-gradient(ellipse at 50% 60%, #6a3f252b, transparent 65%), #1d1916;
+  background:
+    radial-gradient(ellipse at 50% 48%, #80512e38, transparent 68%),
+    linear-gradient(145deg, #26201a, #1b1815 70%);
   overflow: hidden;
 }
 .svg {
@@ -22,8 +24,8 @@
   top: 23px;
   left: 25px;
   font-size: 9px;
-  letter-spacing: 0.2em;
-  color: var(--sand);
+  letter-spacing: 0.18em;
+  color: #d6b792;
 }
 .caption {
   position: absolute;
@@ -32,7 +34,7 @@
   gap: 8px;
   align-items: center;
   font-size: 10px;
-  color: #b7a694;
+  color: #c9bba8;
 }
 .smallDot {
   width: 5px;

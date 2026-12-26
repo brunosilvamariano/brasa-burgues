@@ -1,20 +1,9 @@
+import { HeroBurger } from './HeroBurger';
 import { Icon } from '@/components/ui/Icon';
 import styles from './Hero.module.css';
 export function Hero() {
   return (
     <section className={styles.hero} id="inicio" aria-labelledby="hero-title">
-      <div className={styles.visual}>
-        <picture>
-          <source media="(max-width:600px)" srcSet="/images/hero/hero-mobile.webp" />
-          <img
-            src="/images/hero/hero-desktop.webp"
-            alt="Hambúrguer duplo com cheddar derretido e picles, em pão brioche com gergelim."
-            width={1536}
-            height={1024}
-            fetchPriority="high"
-          />
-        </picture>
-      </div>
       <div className={`container ${styles.content}`}>
         <div className={`hero-enter ${styles.text}`}>
           <p className={`eyebrow ${styles.label}`}>Smash do seu jeito</p>
@@ -29,10 +18,10 @@ export function Hero() {
           </p>
           <div className={styles.buttons}>
             <a className="button" href="#montador">
-              Monte o seu burger <Icon name="arrow-right" />
+              <Icon name="sliders" size={21} /> Monte o seu burger
             </a>
             <a className={styles.menuLink} href="#cardapio">
-              Explorar cardápio <Icon name="chevron-right" size={18} />
+              <Icon name="menu-book" size={21} /> Explorar cardápio
             </a>
           </div>
           <div className={styles.note}>
@@ -40,6 +29,7 @@ export function Hero() {
             <span>Feito de escolhas. Montado por você.</span>
           </div>
         </div>
+        <HeroBurger />
         <div className={styles.sticker}>
           <Icon name="flame" size={28} />
           <span>

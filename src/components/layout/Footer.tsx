@@ -14,18 +14,34 @@ export function Footer() {
               alt="Brasa 47 — Smash do seu jeito"
             />
           </a>
-          <div className={styles.links}>
-            <a href="#cardapio">Cardápio</a>
-            <a href="#montador">Monte o seu</a>
-            <a href="#a-brasa">A Brasa</a>
-          </div>
+          <nav className={styles.links} aria-label="Explore a Brasa">
+            <a href="#cardapio">
+              <Icon name="menu-book" size={17} />
+              Cardápio
+            </a>
+            <a href="#montador">
+              <Icon name="sliders" size={17} />
+              Monte o seu
+            </a>
+            <a href="#a-brasa">
+              <Icon name="flame" size={17} />A Brasa
+            </a>
+          </nav>
           <a
             className={styles.credit}
             href="https://www.clarideias.com.br/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Uma ideia da Clarideias <Icon name="arrow-right" size={16} />
+            <span>Uma ideia da</span>
+            <Image
+              src="/brand/clarideias-digital.png"
+              width={2172}
+              height={724}
+              sizes="140px"
+              alt="Clarideias Digitais"
+              className={styles.creditLogo}
+            />
           </a>
         </div>
         <div className={styles.word} aria-hidden="true">
@@ -34,9 +50,16 @@ export function Footer() {
           <span>SEU JEITO.</span>
         </div>
         <div className={styles.bottom}>
-          <span>Brasa 47 · Smash do seu jeito.</span>
-          <span>Pedidos pelo WhatsApp.</span>
-          <a href="#inicio">Voltar ao topo ↑</a>
+          <span className={styles.signature}>
+            Brasa 47 <span>Smash do seu jeito.</span>
+          </span>
+          <span className={styles.orderNote}>Pedidos pelo WhatsApp.</span>
+          <a className={styles.backTop} href="#inicio">
+            Voltar ao topo{' '}
+            <span>
+              <Icon name="arrow-right" size={16} />
+            </span>
+          </a>
         </div>
       </div>
     </footer>

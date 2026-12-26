@@ -19,11 +19,20 @@ export function BurgerBuilder() {
   const drinks = products.filter((product) => product.category === 'drinks');
   const drink = drinks.find((product) => product.id === drinkId);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabList = useRef<HTMLDivElement>(null);
   const price = burgerPrice(selection) + (drink?.price ?? 0);
   function navigate(index: number) {
     const next = (index + builderSteps.length) % builderSteps.length;
     setStep(next);
-    tabs.current[next]?.focus();
+    tabs.current[next]?.focus({ preventScroll: true });
+    if (window.matchMedia('(max-width: 800px)').matches) {
+      tabList.current?.scrollIntoView({
+        block: 'start',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      });
+    }
   }
   return (
     <section id="montador" className={styles.section} aria-labelledby="builder-title">
@@ -48,7 +57,7 @@ export function BurgerBuilder() {
             <BurgerPreview selection={selection} exploded={exploded} />
             <div className={styles.stageActions}>
               <button aria-pressed={exploded} onClick={() => setExploded(!exploded)}>
-                <Icon name="burger" size={17} />
+                <Icon name="layers" size={18} />
                 {exploded ? 'Juntar camadas' : 'Separar camadas'}
               </button>
               <button
@@ -57,16 +66,18 @@ export function BurgerBuilder() {
                   setDrinkId('');
                 }}
               >
-                Começar de novo <Icon name="arrow-right" size={15} />
+                <Icon name="rotate-ccw" size={17} /> Começar de novo
               </button>
             </div>
             <div className={styles.recipe} aria-label="Ingredientes selecionados">
               <span className={styles.recipeTitle}>SEU BRASA, ATÉ AGORA</span>
               <div>
                 <span>{ingredients[selection.bread].name}</span>
-                <span>
-                  {selection.proteinCount}× {ingredients[selection.protein].name}
-                </span>
+                {selection.proteinCount > 0 && (
+                  <span>
+                    {selection.proteinCount}× {ingredients[selection.protein].name}
+                  </span>
+                )}
                 {extraOrder
                   .filter((id) => selection.extras[id] > 0)
                   .map((id) => (
@@ -81,7 +92,31 @@ export function BurgerBuilder() {
             </div>
           </div>
           <div className={styles.panel}>
-            <div className={styles.tabs} role="tablist" aria-label="Etapas do montador">
+            <div className={styles.mobilePreview} aria-hidden="true">
+              <div className={styles.mobilePreviewImage}>
+                <BurgerPreview selection={selection} exploded={exploded} compact />
+              </div>
+              <div className={styles.mobilePreviewInfo}>
+                <span>Sua combinação</span>
+                <strong>{money(price)}</strong>
+                <small>
+                  <Icon name="layers" size={13} />
+                  {builderSteps[step]} · etapa {step + 1} de 4
+                </small>
+              </div>
+            </div>
+            <div className={styles.panelHeading}>
+              <span>Seu burger, suas escolhas</span>
+              <span>
+                Etapa {step + 1} de {builderSteps.length}
+              </span>
+            </div>
+            <div
+              ref={tabList}
+              className={styles.tabs}
+              role="tablist"
+              aria-label="Etapas do montador"
+            >
               {builderSteps.map((name, i) => (
                 <button
                   ref={(el) => {
@@ -134,7 +169,15 @@ export function BurgerBuilder() {
                 </button>
               ) : (
                 <p className={styles.done}>
-                  <Icon name="check" size={17} /> Sua combinação está pronta.
+                  <Icon name="check" size={17} />
+                  {selection.proteinCount > 0
+                    ? 'Sua combinação está pronta.'
+                    : 'Falta escolher a proteína.'}
+                </p>
+              )}
+              {selection.proteinCount === 0 && (
+                <p id="builder-protein-hint" className={styles.emptyHint}>
+                  Só o pão por enquanto. Escolha a proteína para adicionar à sacola.
                 </p>
               )}
               <div className={styles.total}>
@@ -146,8 +189,13 @@ export function BurgerBuilder() {
                   <small>Base com pão: {money(BASE_PRICE)} + ingredientes</small>
                 </div>
                 <button
+                  disabled={selection.proteinCount === 0}
+                  aria-describedby={
+                    selection.proteinCount === 0 ? 'builder-protein-hint' : undefined
+                  }
                   className={`button ${styles.add}`}
                   onClick={() => {
+                    if (selection.proteinCount === 0) return;
                     addCustom(selection);
                     if (drink) addProduct(drink.id);
                   }}

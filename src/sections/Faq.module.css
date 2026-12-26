@@ -1,79 +1,188 @@
 .section {
-  padding: 80px 0;
-  background: #eee3d0;
+  padding: 96px 0;
+  background: #f3eadb;
   color: var(--coal);
 }
 .grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 80px;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: start;
+  gap: 88px;
 }
-.grid > div > p:first-child {
+.intro {
+  padding-top: 12px;
+}
+.intro > p:first-child {
   font-size: 10px;
   color: var(--ember-dark);
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
-.grid h2 {
-  font-size: 45px;
+.intro h2 {
+  font-size: clamp(42px, 4.2vw, 60px);
+  max-width: 340px;
+  line-height: 1.03;
+}
+.intro h2 span {
+  color: var(--ember-dark);
 }
 .note {
   font-size: 15px;
-  color: #82705a;
-  max-width: 290px;
-  margin-top: 20px;
+  line-height: 1.7;
+  color: #786a58;
+  max-width: 275px;
+  margin-top: 22px;
 }
 .items {
-  border-top: 1px solid #cfc1ad;
+  display: grid;
+  gap: 12px;
 }
 .items details {
-  border-bottom: 1px solid #cfc1ad;
+  border: 1px solid #dfd3c1;
+  border-radius: 16px;
+  background: #fbf6ed;
+  overflow: hidden;
+  transition:
+    background 0.22s,
+    border-color 0.22s;
+}
+.items details:hover {
+  border-color: #b7a38a;
 }
 .items summary {
-  display: flex;
+  display: grid;
+  grid-template-columns: 24px 1fr 34px;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   list-style: none;
   cursor: pointer;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 21px 0;
-  min-height: 68px;
+  min-height: 82px;
+  padding: 20px 22px;
 }
 .items summary::-webkit-details-marker {
   display: none;
 }
-.items summary > span {
-  font-size: 25px;
-  color: var(--ember-dark);
-  font-weight: 400;
-  transition: transform 0.2s;
+.number {
+  font-size: 11px;
+  color: #927f65;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
 }
-.items details[open] summary > span {
+.question {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eee4d4;
+  color: #67543e;
+  transition:
+    transform 0.22s,
+    background 0.22s,
+    color 0.22s;
+}
+.items summary:hover .toggle {
+  background: var(--coal);
+  color: var(--cream);
+}
+.items details[open] {
+  background: #25211c;
+  border-color: #25211c;
+  color: var(--cream);
+}
+.items details[open] .number {
+  color: #f4946e;
+}
+.items details[open] .toggle {
   transform: rotate(45deg);
+  background: var(--ember);
+  color: var(--coal);
 }
 .items details > p {
   font-size: 14px;
-  line-height: 1.75;
-  color: #75624e;
-  padding-bottom: 24px;
-  max-width: 550px;
+  line-height: 1.8;
+  color: #d6c8b5;
+  padding: 0 72px 26px 62px;
+  max-width: 620px;
+  animation: answer-in 0.22s ease-out;
+}
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  .grid {
+    gap: 44px;
+    grid-template-columns: 0.7fr 1.3fr;
+  }
 }
 @media (max-width: 800px) {
+  .section {
+    padding: 64px 0;
+  }
   .grid {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 32px;
   }
-  .section {
-    padding: 60px 0;
+  .intro {
+    padding: 0;
   }
-  .grid h2 {
-    font-size: 40px;
+  .intro > p:first-child {
+    margin-bottom: 20px;
+  }
+  .intro h2 {
+    font-size: 44px;
+    max-width: none;
   }
   .note {
-    max-width: 100%;
+    max-width: 360px;
+    margin-top: 16px;
+  }
+}
+@media (max-width: 460px) {
+  .items {
+    gap: 10px;
+  }
+  .items details {
+    border-radius: 14px;
   }
   .items summary {
+    grid-template-columns: 18px 1fr 30px;
+    gap: 10px;
+    min-height: 78px;
+    padding: 17px 15px;
+  }
+  .question {
     font-size: 14px;
+  }
+  .number {
+    font-size: 10px;
+  }
+  .toggle {
+    width: 30px;
+    height: 30px;
+  }
+  .items details > p {
+    font-size: 13px;
+    padding: 0 20px 22px 43px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .items details,
+  .toggle {
+    transition: none;
+  }
+  .items details > p {
+    animation: none;
   }
 }
