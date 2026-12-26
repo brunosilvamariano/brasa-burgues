@@ -69,23 +69,59 @@
   right: 0;
   top: 28px;
   z-index: 3;
-  width: 130px;
-  height: 130px;
-  border: 1px solid #c9bba84d;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 7px;
-  font-size: 10px;
-  letter-spacing: 0.09em;
-  transform: rotate(12deg);
-  background: #1715138c;
+  width: 146px;
+  height: 146px;
+  transform: rotate(8deg);
+  pointer-events: none;
+  color: #f2dfc4;
 }
-.sticker > span:first-child {
-  color: var(--ember);
+.sticker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sealSurface {
+  fill: #211a13f2;
+  stroke: #d5b3865e;
+  stroke-width: 0.8;
+}
+.sealInner {
+  fill: none;
+  stroke: #d5b38620;
+  stroke-width: 0.7;
+}
+.sealTop {
+  fill: #d4b38a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+.sealBottom {
+  fill: #efdfc8;
+  font-size: 8.3px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+}
+.sealFlame {
+  fill: #ef9b6030;
+  stroke: #e9a064;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sealEmber {
+  fill: #efb47b;
+  stroke: none;
+}
+.sealNumber {
+  fill: #f0dfc5;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+.sealDot {
+  fill: #c29b6c;
 }
 .bottom {
   border-top: 1px solid #f7efdf20;
