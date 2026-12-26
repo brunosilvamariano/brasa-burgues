@@ -9,10 +9,10 @@ import styles from './MenuSection.module.css';
 export function MenuSection() {
   const [category, setCategory] = useState<Category>('burgers');
   const [pinned, setPinned] = useState(false);
+  const [categoryNavigation, setCategoryNavigation] = useState(0);
   const sentinel = useRef<HTMLDivElement>(null);
   const categorySurface = useRef<HTMLDivElement>(null);
   const productGrid = useRef<HTMLDivElement>(null);
-  const scrollToProducts = useRef(false);
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
     let observer: IntersectionObserver | undefined;
@@ -37,8 +37,7 @@ export function MenuSection() {
     };
   }, []);
   useEffect(() => {
-    if (!scrollToProducts.current) return;
-    scrollToProducts.current = false;
+    if (categoryNavigation === 0) return;
     const frame = requestAnimationFrame(() => {
       if (!productGrid.current || !categorySurface.current) return;
       const headerHeight =
@@ -59,18 +58,10 @@ export function MenuSection() {
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [category]);
+  }, [category, categoryNavigation]);
   function selectCategory(next: Category) {
-    if (next === category) return;
-    scrollToProducts.current =
-      pinned ||
-      Boolean(
-        productGrid.current &&
-        categorySurface.current &&
-        productGrid.current.getBoundingClientRect().top <
-          categorySurface.current.getBoundingClientRect().bottom + 24,
-      );
     setCategory(next);
+    setCategoryNavigation((navigation) => navigation + 1);
   }
   const shown = products.filter((p) => p.category === category);
   return (
