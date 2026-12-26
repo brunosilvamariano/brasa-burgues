@@ -7,7 +7,10 @@ export function CartFeedback() {
   const { notice, count, total, setOpen, open } = useCart();
   return (
     <>
-      <div className={styles.live} role="status" aria-live="polite" aria-atomic="true">
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {notice}
+      </div>
+      <div className={styles.live}>
         {notice ? (
           <div className={styles.toast}>
             <Icon name="check" size={18} />

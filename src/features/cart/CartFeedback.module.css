@@ -42,16 +42,7 @@
 }
 @media (max-width: 660px) {
   .live {
-    bottom: 93px;
-  }
-  .toast {
-    font-size: 11px;
-    padding: 12px;
-    gap: 8px;
-  }
-  .toast button {
-    font-size: 10px;
-    white-space: nowrap;
+    display: none;
   }
   .mobileBar {
     display: block;
@@ -70,8 +61,8 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    background: var(--ember);
-    color: var(--coal);
+    background: var(--ember-dark);
+    color: #fff8ef;
     border: 0;
     border-radius: 10px;
     padding: 14px 16px;
@@ -85,8 +76,8 @@
     gap: 8px;
   }
   .mobileBar b {
-    background: var(--coal);
-    color: var(--cream);
+    background: var(--cream);
+    color: var(--coal);
     width: 21px;
     height: 21px;
     border-radius: 50%;

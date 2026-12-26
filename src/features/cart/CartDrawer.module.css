@@ -151,9 +151,14 @@
   margin-top: 6px;
 }
 .checkout {
+  background: var(--ember-dark);
+  color: #fff8ef;
   width: 100%;
   margin-top: 22px;
   justify-content: space-between;
+}
+.checkout:hover {
+  background: #963512;
 }
 .back {
   display: block;
