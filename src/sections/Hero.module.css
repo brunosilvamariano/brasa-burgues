@@ -67,61 +67,80 @@
 .sticker {
   position: absolute;
   right: 0;
-  top: 28px;
+  top: 24px;
   z-index: 3;
-  width: 146px;
-  height: 146px;
-  transform: rotate(8deg);
-  pointer-events: none;
-  color: #f2dfc4;
+  width: 152px;
+  text-decoration: none;
+  color: #f5e8d1;
 }
-.sticker svg {
+.detailFrame {
+  position: relative;
   display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  width: 132px;
+  height: 132px;
+  margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid #d5b38666;
+  box-shadow:
+    0 0 0 5px #171310,
+    0 0 0 6px #d5b38626;
 }
-.sealSurface {
-  fill: #211a13f2;
-  stroke: #d5b3865e;
-  stroke-width: 0.8;
+.detailFrame img {
+  object-fit: cover;
+  transform: scale(1.85);
+  transform-origin: 50% 63%;
+  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.sealInner {
-  fill: none;
-  stroke: #d5b38620;
-  stroke-width: 0.7;
+.detailFrame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #fff4da10, transparent 45%, #120b0555);
+  pointer-events: none;
 }
-.sealTop {
-  fill: #d4b38a;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
+.detailArrow {
+  position: absolute;
+  right: 13px;
+  bottom: 13px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f4e8d4;
+  color: #38251a;
+  transform: rotate(-35deg);
+  transition: transform 0.35s ease;
 }
-.sealBottom {
-  fill: #efdfc8;
-  font-size: 8.3px;
-  font-weight: 500;
-  letter-spacing: 1.2px;
+.detailCaption {
+  display: block;
+  margin-top: 17px;
+  text-align: center;
+  color: #d3bca0;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
 }
-.sealFlame {
-  fill: #ef9b6030;
-  stroke: #e9a064;
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.sticker:hover .detailFrame img,
+.sticker:focus-visible .detailFrame img {
+  transform: scale(2.2);
 }
-.sealEmber {
-  fill: #efb47b;
-  stroke: none;
+.sticker:hover .detailArrow,
+.sticker:focus-visible .detailArrow {
+  transform: rotate(0);
 }
-.sealNumber {
-  fill: #f0dfc5;
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -1px;
-}
-.sealDot {
-  fill: #c29b6c;
+@media (prefers-reduced-motion: reduce) {
+  .detailFrame img,
+  .detailArrow {
+    transition: none;
+  }
+  .sticker:hover .detailFrame img,
+  .sticker:focus-visible .detailFrame img {
+    transform: scale(1.85);
+  }
 }
 .bottom {
   border-top: 1px solid #f7efdf20;
