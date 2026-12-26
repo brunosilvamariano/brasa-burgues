@@ -50,12 +50,36 @@ export function CartDrawer() {
         </div>
         {items.length === 0 ? (
           <div className={styles.empty}>
-            <Icon name="shopping-bag" size={52} />
-            <h3>Falta a primeira mordida.</h3>
-            <p>Escolha um clássico ou dê personalidade ao seu burger no montador.</p>
-            <button className="button" onClick={() => setOpen(false)}>
-              Explorar o cardápio <Icon name="arrow-right" size={18} />
-            </button>
+            <div className={styles.emptyArt} aria-hidden="true">
+              <span className={styles.emptyOrbit} />
+              <div className={styles.emptyBag}>
+                <span className={styles.emptyHandle} />
+                <Image src="/brand/symbol-dark.svg" width={42} height={42} alt="" />
+                <span>BRASA 47</span>
+              </div>
+              <span className={styles.emptySeal}>
+                <Icon name="flame" size={20} />
+              </span>
+            </div>
+            <span className={styles.emptyKicker}>Ainda sem escolhas</span>
+            <h3>
+              Falta a primeira <span>mordida.</span>
+            </h3>
+            <p className={styles.emptyDescription}>
+              Escolha um clássico da casa ou monte um burger com seus ingredientes favoritos.
+            </p>
+            <div className={styles.emptyActions}>
+              <a
+                href="#cardapio"
+                className={`button ${styles.emptyCta}`}
+                onClick={() => setOpen(false)}
+              >
+                Explorar o cardápio <Icon name="arrow-right" size={18} />
+              </a>
+              <a href="#montador" className={styles.emptyBuild} onClick={() => setOpen(false)}>
+                <Icon name="sliders" size={15} /> Montar do meu jeito
+              </a>
+            </div>
           </div>
         ) : (
           <>
