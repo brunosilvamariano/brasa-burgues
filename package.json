@@ -8,15 +8,18 @@
     "start": "next start --hostname 127.0.0.1 --port 4180",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src next.config.ts tsconfig.json package.json",
-    "format:check": "prettier --check src next.config.ts tsconfig.json package.json"
+    "format:check": "prettier --check src next.config.ts tsconfig.json package.json",
+    "test:checkout": "node --experimental-strip-types --test tests/checkout.test.ts"
   },
   "dependencies": {
     "next": "16.5.1",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "prettier": "3.10.3",

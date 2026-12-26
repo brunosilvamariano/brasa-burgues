@@ -1,0 +1,356 @@
+.checkout {
+  padding: 24px 28px 32px;
+}
+.steps {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0 0 30px;
+  padding: 0;
+  color: #85715c;
+  font-size: 11px;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.steps span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #eee3d2;
+  font-size: 9px;
+}
+.steps [aria-current] {
+  color: #9b3e1e;
+  font-weight: 650;
+}
+.steps [aria-current] span {
+  background: #ac431f;
+  color: #fff8ef;
+}
+.title {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+  outline: none;
+}
+.intro {
+  font-size: 13px;
+  color: #78634f;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.section {
+  border: 0;
+  padding: 0 0 26px;
+  margin: 0 0 26px;
+  min-width: 0;
+  border-bottom: 1px solid #ddceba;
+}
+.section legend,
+.section h4 {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 650;
+  margin-bottom: 20px;
+  width: 100%;
+}
+.section legend > span {
+  font-size: 10px;
+  color: #aa6944;
+  margin-right: 10px;
+}
+.section h4 small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: #80674f;
+  letter-spacing: 0.02em;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.checkout label {
+  display: block;
+  font-size: 12px;
+  color: #69513e;
+  margin-bottom: 8px;
+}
+.checkout label small {
+  color: #8c7762;
+  font-size: 10px;
+}
+.checkout input:not([type='radio']),
+.checkout textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #d9cbb8;
+  border-radius: 10px;
+  background: #fffaf3;
+  color: #35271e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.checkout textarea {
+  resize: vertical;
+}
+.checkout input::placeholder,
+.checkout textarea::placeholder {
+  color: #a08c76;
+}
+.choices {
+  display: grid;
+  gap: 10px;
+}
+.checkout .choices label,
+.checkout .payments label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #d9cbb8;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fffaf3;
+  cursor: pointer;
+  margin: 0;
+}
+.choices strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3f2d20;
+}
+.choices small {
+  display: block;
+  margin-top: 5px;
+}
+.checkout input[type='radio'] {
+  accent-color: #a94722;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.checkout .choices .selected,
+.checkout .payments .selected {
+  background: #f1e4d2;
+  border-color: #ab7956;
+}
+.payments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.checkout .payments label {
+  gap: 7px;
+  padding: 12px 8px;
+  font-size: 12px;
+  justify-content: center;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.columns > div {
+  min-width: 0;
+}
+.address {
+  margin-top: 18px;
+}
+.helper {
+  color: #826d56;
+  font-size: 11px;
+  line-height: 1.65;
+  margin: 12px 0 18px;
+}
+.totals {
+  background: #efe3d1;
+  padding: 20px;
+  border-radius: 14px;
+  margin: 0 0 22px;
+}
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: #705944;
+  margin-bottom: 12px;
+}
+.totals dd {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 550;
+}
+.totals .grandTotal {
+  border-top: 1px solid #d8c5ab;
+  padding-top: 16px;
+  margin: 16px 0 0;
+  align-items: center;
+  color: #35271e;
+  font-size: 14px;
+}
+.grandTotal dd {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.primary {
+  width: 100%;
+  justify-content: space-between;
+  background: #ac431f;
+  color: #fff8ef;
+  font-size: 13px;
+  gap: 12px;
+}
+.primary:hover {
+  background: #913617;
+}
+.back {
+  display: block;
+  margin: 14px auto 0;
+  padding: 12px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  color: #785b41;
+  font-size: 12px;
+}
+.error {
+  font-size: 12px;
+  color: #a72d21;
+  background: #f9e3d9;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.items article + article {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid #e2d5c3;
+}
+.items h5 {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.items h5 span {
+  color: #ac7955;
+  font-size: 10px;
+}
+.items ul {
+  padding-left: 20px;
+  margin: 0;
+  font-size: 12px;
+  color: #75604c;
+  line-height: 1.7;
+}
+.itemPrices {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 12px;
+}
+.itemPrices span {
+  color: #806c57;
+}
+.customer {
+  font-size: 13px;
+  color: #69513e;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notice {
+  font-size: 11px;
+  color: #806249;
+  line-height: 1.7;
+  margin: 18px 0;
+}
+.pix {
+  border-top: 1px solid #ddceba;
+  padding-top: 26px;
+  margin-top: 28px;
+}
+.eyebrow {
+  display: block;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9b6945;
+  margin-bottom: 10px;
+}
+.pix h3 {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+.pix > div > p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #75604c;
+}
+.pix > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 22px auto;
+  border-radius: 8px;
+}
+.pix textarea {
+  font-family: monospace;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.pixActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pixActions > * {
+  border: 1px solid #cbb69a;
+  border-radius: 8px;
+  background: #fff8ed;
+  color: #775232;
+  min-height: 40px;
+  padding: 10px 12px;
+  font-size: 11px;
+}
+.feedback {
+  font-size: 11px;
+  color: #356044;
+  margin-top: 12px;
+  min-height: 1em;
+}
+@media (max-width: 420px) {
+  .checkout {
+    padding-inline: 20px;
+  }
+  .columns {
+    gap: 10px;
+  }
+  .title {
+    font-size: 24px;
+  }
+  .totals {
+    padding: 16px;
+  }
+}
+@media (max-width: 350px) {
+  .payments {
+    grid-template-columns: 1fr;
+  }
+  .checkout .payments label {
+    justify-content: flex-start;
+  }
+}

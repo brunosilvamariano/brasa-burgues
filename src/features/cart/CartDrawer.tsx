@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { BurgerPreview } from '@/features/burger-builder/components/BurgerPreview';
 import { useCart } from './CartProvider';
-import { whatsappOrderUrl } from '@/lib/whatsapp';
+import { CheckoutPanel } from './CheckoutPanel';
+import { emptyCheckout } from '@/lib/checkout';
 import { money } from '@/lib/pricing';
 import { QuantityControl } from '@/components/ui/QuantityControl';
 import { Icon } from '@/components/ui/Icon';
@@ -12,12 +13,14 @@ export function CartDrawer() {
   const { open, setOpen, items, total, count, remove, changeQuantity } = useCart();
   const ref = useRef<HTMLDialogElement>(null);
   const [review, setReview] = useState(false);
+  const [checkoutDetails, setCheckoutDetails] = useState({ ...emptyCheckout });
   useEffect(() => {
     const dialog = ref.current;
     if (open && !dialog?.open) dialog?.showModal();
     else if (!open && dialog?.open) dialog.close();
     if (!open) {
       setReview(false);
+      setCheckoutDetails({ ...emptyCheckout });
     }
   }, [open]);
   return (
@@ -36,7 +39,7 @@ export function CartDrawer() {
           <div>
             <p>SUAS ESCOLHAS, JUNTINHAS.</p>
             <h2 id="cart-title">
-              {review ? 'Seu resumo.' : 'Sua sacola.'}
+              {review ? 'Seu pedido.' : 'Sua sacola.'}
               <span>{count.toString().padStart(2, '0')}</span>
             </h2>
           </div>
@@ -81,6 +84,13 @@ export function CartDrawer() {
               </a>
             </div>
           </div>
+        ) : review ? (
+          <CheckoutPanel
+            items={items}
+            details={checkoutDetails}
+            setDetails={setCheckoutDetails}
+            onBack={() => setReview(false)}
+          />
         ) : (
           <>
             <div className={styles.list}>
@@ -129,39 +139,20 @@ export function CartDrawer() {
               ))}
             </div>
             <div className={styles.footer}>
-              {review ? (
-                <div className={styles.demo}>
-                  <Icon name="info" size={19} />
-                  <p>
-                    <strong>Confira seu pedido.</strong> O WhatsApp abrirá com os itens escolhidos.
-                    Envie a mensagem para confirmar disponibilidade, entrega e pagamento.
-                  </p>
-                </div>
-              ) : null}
               <div className={styles.subtotal}>
-                <span>Subtotal</span>
+                <span>Subtotal dos itens</span>
                 <strong>{money(total)}</strong>
               </div>
-              <p className={styles.fine}>Entrega e pagamento serão combinados pelo WhatsApp.</p>
-              {review ? (
-                <>
-                  <a
-                    className={`button ${styles.checkout}`}
-                    href={whatsappOrderUrl(items)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Continuar no WhatsApp <Icon name="arrow-right" size={19} />
-                  </a>
-                  <button className={styles.back} onClick={() => setReview(false)}>
-                    Voltar à sacola
-                  </button>
-                </>
-              ) : (
-                <button className={`button ${styles.checkout}`} onClick={() => setReview(true)}>
-                  Revisar minha combinação <Icon name="arrow-right" size={19} />
-                </button>
-              )}
+              <p className={styles.fine}>
+                Na próxima etapa: seus dados, retirada ou motoboy e pagamento.
+              </p>
+              <button
+                type="button"
+                className={`button ${styles.checkout}`}
+                onClick={() => setReview(true)}
+              >
+                Revisar minha combinação <Icon name="arrow-right" size={19} />
+              </button>
             </div>
           </>
         )}
