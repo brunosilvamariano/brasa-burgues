@@ -18,25 +18,28 @@ export function orderMessage(
     '',
     '*ITENS DO PEDIDO*',
     ...items.flatMap((item, index) => [
-      `${index + 1}. ${item.quantity} × ${item.name}`,
+      `*ITEM ${String(index + 1).padStart(2, '0')} — ${item.name}*`,
+      `Quantidade: ${item.quantity}`,
       ...itemDetails(item),
-      `Unitário: ${money(item.price)}`,
+      `Valor unitário: ${money(item.price)}`,
       `Subtotal do item: ${money(item.price * item.quantity)}`,
       '',
     ]),
     '*RECEBIMENTO*',
     ...(details.fulfillment === 'delivery'
       ? [
-          'Entrega por motoboy',
+          'Modalidade: entrega por motoboy',
           `Recebedor: ${details.recipient.trim() || details.name.trim()}`,
-          `Endereço: ${details.street.trim()}, ${details.number.trim()}`,
+          `Rua / avenida: ${details.street.trim()}`,
+          `Número: ${details.number.trim()}`,
           ...(details.complement.trim() ? [`Complemento: ${details.complement.trim()}`] : []),
           `Bairro: ${details.neighborhood.trim()}`,
-          `Cidade/UF: ${details.city.trim()}/${details.state}`,
+          `Cidade: ${details.city.trim()}`,
+          `Estado: ${details.state}`,
           `CEP: ${details.cep}`,
           `Referência do local: ${details.reference.trim() || 'não informada'}`,
         ]
-      : ['Retirada no local — combinar horário com a loja']),
+      : ['Modalidade: retirada no local', 'Horário: combinar com a loja']),
     '',
     '*VALORES*',
     `Itens: ${money(totals.subtotal)}`,
@@ -45,10 +48,12 @@ export function orderMessage(
     '',
     '*PAGAMENTO*',
     details.payment === 'pix'
-      ? 'Pix — aguardando pagamento e conferência pela loja'
+      ? 'Forma: Pix'
       : details.payment === 'card'
-        ? 'Cartão na retirada/entrega — confirmar maquininha'
-        : 'Dinheiro',
+        ? 'Forma: cartão na retirada / entrega'
+        : 'Forma: dinheiro',
+    'Status: aguardando pagamento e confirmação da loja',
+    ...(details.payment === 'card' ? ['Maquininha: confirmar com a loja'] : []),
     ...(details.payment === 'cash'
       ? [
           details.changeFor
@@ -69,7 +74,12 @@ export function orderMessage(
     '*OBSERVAÇÕES*',
     details.notes.trim() || 'Sem observações.',
     '',
-    'Podem confirmar disponibilidade, área de entrega e prazo? O pedido e o Pix dependem da confirmação da loja.',
+    '*CONFIRMAÇÃO COM A LOJA*',
+    'Confirmar disponibilidade dos itens.',
+    ...(details.fulfillment === 'delivery'
+      ? ['Confirmar cobertura do endereço e prazo de entrega.']
+      : ['Combinar local e horário de retirada.']),
+    'Pedido e pagamento sujeitos à confirmação da loja.',
   ];
   return lines.join('\n');
 }

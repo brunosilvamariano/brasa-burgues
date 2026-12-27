@@ -117,7 +117,22 @@ export function CheckoutPanel({
   setDetails: Dispatch<SetStateAction<CheckoutDetails>>;
   onBack: () => void;
 }) {
-  const [stage, setStage] = useState<'details' | 'summary'>('details');
+  const [stage, setStage] = useState<'details' | 'delivery' | 'payment' | 'summary'>('details');
+  const stages = ['details', 'delivery', 'payment', 'summary'] as const;
+  const stageIndex = stages.indexOf(stage);
+  const stageLabels = ['Seus dados', 'Entrega', 'Pagamento', 'Conferência'];
+  const stageTitles = [
+    'Como podemos te chamar?',
+    'Como você vai receber?',
+    'Como prefere pagar?',
+    'Confira cada detalhe.',
+  ];
+  const stageDescriptions = [
+    'Informe seu nome e contato para a loja identificar o pedido.',
+    'Escolha retirada ou motoboy. A taxa aparece no total antes de continuar.',
+    'Escolha a forma de pagamento. Você ainda vai conferir tudo antes de enviar.',
+    'Confira os blocos abaixo. A mensagem será aberta no WhatsApp para você enviar à loja.',
+  ];
   const [error, setError] = useState('');
   const [reference, setReference] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -134,12 +149,25 @@ export function CheckoutPanel({
   }, [stage]);
   function review(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const invalid = validateCheckout(details, totals.total);
+    const invalid = validateCheckout(details, totals.total, stage === 'summary' ? 'all' : stage);
     if (invalid) {
       setError(invalid);
       return;
     }
     setError('');
+    if (stage === 'details') {
+      setStage('delivery');
+      return;
+    }
+    if (stage === 'delivery') {
+      setStage('payment');
+      return;
+    }
+    const finalError = validateCheckout(details, totals.total);
+    if (finalError) {
+      setError(finalError);
+      return;
+    }
     setReference(
       (current) =>
         current ||
@@ -166,269 +194,328 @@ export function CheckoutPanel({
   return (
     <div className={styles.checkout}>
       <ol className={styles.steps} aria-label="Etapas do pedido">
-        <li aria-current={stage === 'details' ? 'step' : undefined}>
-          <span>01</span> Seus dados
-        </li>
-        <li aria-current={stage === 'summary' ? 'step' : undefined}>
-          <span>02</span> Conferência
-        </li>
+        {stages.map((step, index) => (
+          <li
+            key={step}
+            aria-current={stage === step ? 'step' : undefined}
+            data-complete={index < stageIndex}
+          >
+            <button
+              type="button"
+              disabled={index >= stageIndex}
+              onClick={() => {
+                setError('');
+                setStage(step);
+              }}
+              aria-label={
+                index < stageIndex ? `Voltar para ${stageLabels[index]}` : stageLabels[index]
+              }
+            >
+              <span>
+                {index < stageIndex ? (
+                  <Icon name="check" size={12} />
+                ) : (
+                  String(index + 1).padStart(2, '0')
+                )}
+              </span>
+              {stageLabels[index]}
+            </button>
+          </li>
+        ))}
       </ol>
+      <div className={styles.overview} aria-label="Resumo dos valores">
+        <div>
+          <strong>
+            {items.reduce((sum, item) => sum + item.quantity, 0)}{' '}
+            {items.reduce((sum, item) => sum + item.quantity, 0) === 1
+              ? 'item na sacola'
+              : 'itens na sacola'}
+          </strong>
+          <small>{delivery ? `Motoboy: + ${money(totals.delivery)}` : 'Retirada sem taxa'}</small>
+        </div>
+        <div>
+          <small>Total</small>
+          <strong>{money(totals.total)}</strong>
+        </div>
+      </div>
+      <p className={styles.stepHint}>Etapa {stageIndex + 1} de 4</p>
       <h3 ref={heading} tabIndex={-1} className={styles.title}>
-        {stage === 'details' ? 'Como vamos te atender?' : 'Confira cada detalhe.'}
+        {stageTitles[stageIndex]}
       </h3>
-      <p className={styles.intro}>
-        {stage === 'details'
-          ? 'Preencha seus dados e escolha como receber. Você confere tudo antes de enviar.'
-          : 'Sua mensagem será aberta no WhatsApp. Revise e envie para a loja confirmar o pedido.'}
-      </p>
-      {stage === 'details' ? (
+      <p className={styles.intro}>{stageDescriptions[stageIndex]}</p>
+      {stage !== 'summary' ? (
         <form onSubmit={review}>
-          <fieldset className={styles.section}>
-            <legend>
-              <span>01</span> Quem está pedindo
-            </legend>
-            <label htmlFor="checkout-name">Seu nome</label>
-            <input
-              id="checkout-name"
-              autoComplete="name"
-              value={details.name}
-              maxLength={80}
-              minLength={2}
-              required
-              onChange={(e) => set('name', e.target.value)}
-            />
-            <label htmlFor="checkout-phone">Telefone / WhatsApp</label>
-            <input
-              id="checkout-phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel-national"
-              placeholder="(47) 99999-9999"
-              value={details.phone}
-              required
-              onChange={(e) => set('phone', formatPhone(e.target.value))}
-            />
-          </fieldset>
-          <fieldset className={styles.section}>
-            <legend>
-              <span>02</span> Como você vai receber
-            </legend>
-            <div className={styles.choices}>
-              <label className={details.fulfillment === 'pickup' ? styles.selected : ''}>
-                <input
-                  type="radio"
-                  name="fulfillment"
-                  value="pickup"
-                  checked={!delivery}
-                  onChange={() => set('fulfillment', 'pickup')}
-                />
-                <span>
-                  <strong>Retirar no local</strong>
-                  <small>Sem taxa de entrega</small>
-                </span>
-              </label>
-              <label className={delivery ? styles.selected : ''}>
-                <input
-                  type="radio"
-                  name="fulfillment"
-                  value="delivery"
-                  checked={delivery}
-                  onChange={() => set('fulfillment', 'delivery')}
-                />
-                <span>
-                  <strong>Receber por motoboy</strong>
-                  <small>Taxa fixa de {money(DELIVERY_FEE_CENTS)}</small>
-                </span>
-              </label>
-            </div>
-            {delivery ? (
-              <div className={styles.address}>
-                <p className={styles.helper}>
-                  A loja confirma a cobertura e o prazo pelo WhatsApp.
-                </p>
-                <div className={styles.columns}>
-                  <div>
-                    <label htmlFor="checkout-cep">CEP</label>
-                    <input
-                      id="checkout-cep"
-                      inputMode="numeric"
-                      autoComplete="postal-code"
-                      value={details.cep}
-                      placeholder="00000-000"
-                      required
-                      onChange={(e) => set('cep', formatCep(e.target.value))}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="checkout-state">Estado (UF)</label>
-                    <input
-                      id="checkout-state"
-                      autoComplete="address-level1"
-                      value={details.state}
-                      placeholder="SC"
-                      maxLength={2}
-                      required
-                      pattern="[A-Z]{2}"
-                      onChange={(e) =>
-                        set('state', e.target.value.replace(/[^a-z]/gi, '').toUpperCase())
-                      }
-                    />
-                  </div>
-                </div>
-                <label htmlFor="checkout-city">Cidade</label>
-                <input
-                  id="checkout-city"
-                  autoComplete="address-level2"
-                  value={details.city}
-                  required
-                  maxLength={80}
-                  onChange={(e) => set('city', e.target.value)}
-                />
-                <label htmlFor="checkout-neighborhood">Bairro</label>
-                <input
-                  id="checkout-neighborhood"
-                  autoComplete="address-level3"
-                  value={details.neighborhood}
-                  required
-                  maxLength={80}
-                  onChange={(e) => set('neighborhood', e.target.value)}
-                />
-                <label htmlFor="checkout-street">Rua / avenida</label>
-                <input
-                  id="checkout-street"
-                  autoComplete="address-line1"
-                  value={details.street}
-                  required
-                  maxLength={120}
-                  onChange={(e) => set('street', e.target.value)}
-                />
-                <div className={styles.columns}>
-                  <div>
-                    <label htmlFor="checkout-number">Número</label>
-                    <input
-                      id="checkout-number"
-                      value={details.number}
-                      placeholder="Ex.: 120 ou s/n"
-                      required
-                      maxLength={15}
-                      onChange={(e) => set('number', e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="checkout-complement">
-                      Complemento <small>(opcional)</small>
-                    </label>
-                    <input
-                      id="checkout-complement"
-                      autoComplete="address-line2"
-                      value={details.complement}
-                      maxLength={100}
-                      placeholder="Apto., bloco, casa"
-                      onChange={(e) => set('complement', e.target.value)}
-                    />
-                  </div>
-                </div>
-                <label htmlFor="checkout-reference">
-                  Ponto de referência <small>(opcional)</small>
-                </label>
-                <input
-                  id="checkout-reference"
-                  value={details.reference}
-                  maxLength={160}
-                  onChange={(e) => set('reference', e.target.value)}
-                />
-                <label htmlFor="checkout-recipient">
-                  Quem recebe <small>(se for outra pessoa)</small>
-                </label>
-                <input
-                  id="checkout-recipient"
-                  value={details.recipient}
-                  maxLength={80}
-                  placeholder="Em branco: seu nome"
-                  onChange={(e) => set('recipient', e.target.value)}
-                />
-              </div>
-            ) : (
-              <p className={styles.helper}>
-                Combine com a loja o endereço e o horário de retirada antes de sair.
-              </p>
-            )}
-          </fieldset>
-          <fieldset className={styles.section}>
-            <legend>
-              <span>03</span> Pagamento
-            </legend>
-            <div className={styles.payments}>
-              {(
-                [
-                  ['pix', 'Pix'],
-                  ['card', 'Cartão'],
-                  ['cash', 'Dinheiro'],
-                ] as const
-              ).map(([value, label]) => (
-                <label className={details.payment === value ? styles.selected : ''} key={value}>
+          {stage === 'details' && (
+            <fieldset className={styles.section}>
+              <legend>
+                <span>01</span> Quem está pedindo
+              </legend>
+              <label htmlFor="checkout-name">Seu nome</label>
+              <input
+                id="checkout-name"
+                autoComplete="name"
+                value={details.name}
+                maxLength={80}
+                minLength={2}
+                required
+                onChange={(e) => set('name', e.target.value)}
+              />
+              <label htmlFor="checkout-phone">Telefone / WhatsApp</label>
+              <input
+                id="checkout-phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel-national"
+                placeholder="(47) 99999-9999"
+                value={details.phone}
+                required
+                onChange={(e) => set('phone', formatPhone(e.target.value))}
+              />
+            </fieldset>
+          )}
+          {stage === 'delivery' && (
+            <fieldset className={styles.section}>
+              <legend>
+                <span>02</span> Como você vai receber
+              </legend>
+              <div className={styles.choices}>
+                <label className={details.fulfillment === 'pickup' ? styles.selected : ''}>
                   <input
                     type="radio"
-                    name="payment"
-                    value={value}
-                    checked={details.payment === value}
-                    onChange={() => set('payment', value)}
+                    name="fulfillment"
+                    value="pickup"
+                    checked={!delivery}
+                    onChange={() => set('fulfillment', 'pickup')}
                   />
-                  {label}
+                  <span>
+                    <strong>Retirar no local</strong>
+                    <small>Sem taxa de entrega</small>
+                  </span>
                 </label>
-              ))}
-            </div>
-            <p className={styles.helper}>
-              {details.payment === 'pix'
-                ? 'O QR Code e o Pix Copia e Cola aparecem na conferência do pedido.'
-                : details.payment === 'card'
-                  ? 'Pagamento na retirada ou entrega. Confirme a disponibilidade da maquininha com a loja.'
-                  : 'Se precisar de troco, informe abaixo o valor da nota.'}
-            </p>
-            {details.payment === 'cash' && (
-              <>
-                <label htmlFor="checkout-change">
-                  Troco para (R$) <small>(opcional)</small>
+                <label className={delivery ? styles.selected : ''}>
+                  <input
+                    type="radio"
+                    name="fulfillment"
+                    value="delivery"
+                    checked={delivery}
+                    onChange={() => set('fulfillment', 'delivery')}
+                  />
+                  <span>
+                    <strong>Receber por motoboy</strong>
+                    <small>Taxa fixa de {money(DELIVERY_FEE_CENTS)}</small>
+                  </span>
                 </label>
-                <input
-                  id="checkout-change"
-                  inputMode="decimal"
-                  value={details.changeFor}
-                  placeholder="Ex.: 100,00"
-                  maxLength={12}
-                  onChange={(e) =>
-                    set('changeFor', e.target.value.replace(/[^\d,]/g, '').replace(/(,.*),/g, '$1'))
-                  }
+              </div>
+              {delivery ? (
+                <div className={styles.address}>
+                  <p className={styles.helper}>
+                    A loja confirma a cobertura e o prazo pelo WhatsApp.
+                  </p>
+                  <div className={styles.columns}>
+                    <div>
+                      <label htmlFor="checkout-cep">CEP</label>
+                      <input
+                        id="checkout-cep"
+                        inputMode="numeric"
+                        autoComplete="postal-code"
+                        value={details.cep}
+                        placeholder="00000-000"
+                        required
+                        onChange={(e) => set('cep', formatCep(e.target.value))}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-state">Estado (UF)</label>
+                      <input
+                        id="checkout-state"
+                        autoComplete="address-level1"
+                        value={details.state}
+                        placeholder="SC"
+                        maxLength={2}
+                        required
+                        pattern="[A-Z]{2}"
+                        onChange={(e) =>
+                          set('state', e.target.value.replace(/[^a-z]/gi, '').toUpperCase())
+                        }
+                      />
+                    </div>
+                  </div>
+                  <label htmlFor="checkout-city">Cidade</label>
+                  <input
+                    id="checkout-city"
+                    autoComplete="address-level2"
+                    value={details.city}
+                    required
+                    maxLength={80}
+                    onChange={(e) => set('city', e.target.value)}
+                  />
+                  <label htmlFor="checkout-neighborhood">Bairro</label>
+                  <input
+                    id="checkout-neighborhood"
+                    autoComplete="address-level3"
+                    value={details.neighborhood}
+                    required
+                    maxLength={80}
+                    onChange={(e) => set('neighborhood', e.target.value)}
+                  />
+                  <label htmlFor="checkout-street">Rua / avenida</label>
+                  <input
+                    id="checkout-street"
+                    autoComplete="address-line1"
+                    value={details.street}
+                    required
+                    maxLength={120}
+                    onChange={(e) => set('street', e.target.value)}
+                  />
+                  <div className={styles.columns}>
+                    <div>
+                      <label htmlFor="checkout-number">Número</label>
+                      <input
+                        id="checkout-number"
+                        value={details.number}
+                        placeholder="Ex.: 120 ou s/n"
+                        required
+                        maxLength={15}
+                        onChange={(e) => set('number', e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="checkout-complement">
+                        Complemento <small>(opcional)</small>
+                      </label>
+                      <input
+                        id="checkout-complement"
+                        autoComplete="address-line2"
+                        value={details.complement}
+                        maxLength={100}
+                        placeholder="Apto., bloco, casa"
+                        onChange={(e) => set('complement', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <label htmlFor="checkout-reference">
+                    Ponto de referência <small>(opcional)</small>
+                  </label>
+                  <input
+                    id="checkout-reference"
+                    value={details.reference}
+                    maxLength={160}
+                    onChange={(e) => set('reference', e.target.value)}
+                  />
+                  <label htmlFor="checkout-recipient">
+                    Quem recebe <small>(se for outra pessoa)</small>
+                  </label>
+                  <input
+                    id="checkout-recipient"
+                    value={details.recipient}
+                    maxLength={80}
+                    placeholder="Em branco: seu nome"
+                    onChange={(e) => set('recipient', e.target.value)}
+                  />
+                </div>
+              ) : (
+                <p className={styles.helper}>
+                  Combine com a loja o endereço e o horário de retirada antes de sair.
+                </p>
+              )}
+            </fieldset>
+          )}
+          {stage === 'payment' && (
+            <>
+              {' '}
+              <fieldset className={styles.section}>
+                <legend>
+                  <span>03</span> Pagamento
+                </legend>
+                <div className={styles.payments}>
+                  {(
+                    [
+                      ['pix', 'Pix'],
+                      ['card', 'Cartão'],
+                      ['cash', 'Dinheiro'],
+                    ] as const
+                  ).map(([value, label]) => (
+                    <label className={details.payment === value ? styles.selected : ''} key={value}>
+                      <input
+                        type="radio"
+                        name="payment"
+                        value={value}
+                        checked={details.payment === value}
+                        onChange={() => set('payment', value)}
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+                <p className={styles.helper}>
+                  {details.payment === 'pix'
+                    ? 'O QR Code e o Pix Copia e Cola aparecem na conferência do pedido.'
+                    : details.payment === 'card'
+                      ? 'Pagamento na retirada ou entrega. Confirme a disponibilidade da maquininha com a loja.'
+                      : 'Se precisar de troco, informe abaixo o valor da nota.'}
+                </p>
+                {details.payment === 'cash' && (
+                  <>
+                    <label htmlFor="checkout-change">
+                      Troco para (R$) <small>(opcional)</small>
+                    </label>
+                    <input
+                      id="checkout-change"
+                      inputMode="decimal"
+                      value={details.changeFor}
+                      placeholder="Ex.: 100,00"
+                      maxLength={12}
+                      onChange={(e) =>
+                        set(
+                          'changeFor',
+                          e.target.value.replace(/[^\d,]/g, '').replace(/(,.*),/g, '$1'),
+                        )
+                      }
+                    />
+                    <p className={styles.helper}>Em branco: não preciso de troco.</p>
+                  </>
+                )}
+              </fieldset>
+              <section className={styles.section}>
+                <h4>Algum detalhe importante?</h4>
+                <label htmlFor="checkout-notes">
+                  Observações <small>(opcional)</small>
+                </label>
+                <textarea
+                  id="checkout-notes"
+                  rows={3}
+                  value={details.notes}
+                  maxLength={600}
+                  placeholder="Instruções para a entrega ou observações sobre o pedido."
+                  onChange={(e) => set('notes', e.target.value)}
                 />
-                <p className={styles.helper}>Em branco: não preciso de troco.</p>
-              </>
-            )}
-          </fieldset>
-          <section className={styles.section}>
-            <h4>Algum detalhe importante?</h4>
-            <label htmlFor="checkout-notes">
-              Observações <small>(opcional)</small>
-            </label>
-            <textarea
-              id="checkout-notes"
-              rows={3}
-              value={details.notes}
-              maxLength={600}
-              placeholder="Instruções para a entrega ou observações sobre o pedido."
-              onChange={(e) => set('notes', e.target.value)}
-            />
-          </section>
-          {totalsView}
+              </section>
+            </>
+          )}
+          {stage === 'payment' && totalsView}
           {error && (
             <p className={styles.error} role="alert">
               {error}
             </p>
           )}
           <button type="submit" className={`button ${styles.primary}`}>
-            Conferir meu pedido <Icon name="arrow-right" size={18} />
+            {stage === 'details'
+              ? 'Continuar para entrega'
+              : stage === 'delivery'
+                ? 'Escolher pagamento'
+                : 'Conferir meu pedido'}{' '}
+            <Icon name="arrow-right" size={18} />
           </button>
-          <button type="button" className={styles.back} onClick={onBack}>
-            Voltar à sacola
+          <button
+            type="button"
+            className={styles.back}
+            onClick={() => {
+              setError('');
+              if (stageIndex === 0) onBack();
+              else setStage(stages[stageIndex - 1]);
+            }}
+          >
+            {stageIndex === 0 ? 'Voltar à sacola' : 'Voltar à etapa anterior'}
           </button>
         </form>
       ) : (
@@ -468,18 +555,46 @@ export function CheckoutPanel({
           <section className={styles.section}>
             <h4>{delivery ? 'Entrega por motoboy' : 'Retirada no local'}</h4>
             {delivery ? (
-              <div className={styles.customer}>
-                <p>
-                  {details.street}, {details.number}
-                  {details.complement && ` · ${details.complement}`}
-                </p>
-                <p>
-                  {details.neighborhood} · {details.city}/{details.state}
-                </p>
-                <p>CEP: {details.cep}</p>
-                <p>Recebedor: {details.recipient || details.name}</p>
-                {details.reference && <p>Referência: {details.reference}</p>}
-              </div>
+              <dl className={styles.detailRows}>
+                <div>
+                  <dt>Recebedor</dt>
+                  <dd>{details.recipient || details.name}</dd>
+                </div>
+                <div>
+                  <dt>Rua / avenida</dt>
+                  <dd>{details.street}</dd>
+                </div>
+                <div>
+                  <dt>Número</dt>
+                  <dd>{details.number}</dd>
+                </div>
+                {details.complement && (
+                  <div>
+                    <dt>Complemento</dt>
+                    <dd>{details.complement}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Bairro</dt>
+                  <dd>{details.neighborhood}</dd>
+                </div>
+                <div>
+                  <dt>Cidade / UF</dt>
+                  <dd>
+                    {details.city} / {details.state}
+                  </dd>
+                </div>
+                <div>
+                  <dt>CEP</dt>
+                  <dd>{details.cep}</dd>
+                </div>
+                {details.reference && (
+                  <div>
+                    <dt>Referência</dt>
+                    <dd>{details.reference}</dd>
+                  </div>
+                )}
+              </dl>
             ) : (
               <p className={styles.customer}>Sem taxa. Combine o local e o horário com a loja.</p>
             )}

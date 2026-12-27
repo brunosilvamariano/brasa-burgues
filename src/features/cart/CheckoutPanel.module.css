@@ -3,23 +3,38 @@
 }
 .steps {
   list-style: none;
-  display: flex;
-  gap: 24px;
-  margin: 0 0 30px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 22px;
   padding: 0;
   color: #85715c;
-  font-size: 11px;
+  font-size: 10px;
 }
 .steps li {
+  min-width: 0;
+}
+.steps button {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+.steps button:disabled {
+  opacity: 1;
+  cursor: default;
 }
 .steps span {
   display: grid;
   place-items: center;
-  width: 25px;
-  height: 25px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #eee3d2;
   font-size: 9px;
@@ -31,6 +46,66 @@
 .steps [aria-current] span {
   background: #ac431f;
   color: #fff8ef;
+}
+.steps [data-complete='true'] span {
+  background: #e3e9dc;
+  color: #4a6546;
+}
+.overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #efe3d1;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.overview strong,
+.overview small {
+  display: block;
+}
+.overview strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.overview small {
+  color: #80674f;
+  font-size: 10px;
+  margin-top: 5px;
+}
+.overview > div:last-child {
+  text-align: right;
+}
+.overview > div:last-child strong {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+.stepHint {
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #9b6945;
+  margin-bottom: 10px;
+}
+.detailRows {
+  margin: 0;
+  font-size: 12px;
+}
+.detailRows > div {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 7px;
+}
+.detailRows dt {
+  color: #8c765d;
+}
+.detailRows dd {
+  margin: 0;
+  color: #4c3828;
+  overflow-wrap: anywhere;
 }
 .title {
   font-size: 26px;
@@ -94,7 +169,7 @@
   border-radius: 10px;
   background: #fffaf3;
   color: #35271e;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
 }
 .checkout textarea {

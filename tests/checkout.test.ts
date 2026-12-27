@@ -101,13 +101,14 @@ test('mensagem separa cada montagem, quantidades, dados, taxa e Pix sem marcar p
   const pix = pixPayload(checkoutTotals(items, d).total, 'BRASATEST');
   const message = orderMessage(items, d, 'BRASATEST', pix);
   for (const expected of [
-    '2 × Seu Brasa',
+    '*ITEM 01 — Seu Brasa*',
+    'Quantidade: 2',
     'Pão:',
     'Proteína: 2×',
-    'Adicionais: 2× Cheddar',
+    'Adicional: 2× Cheddar',
     'Molho: Molho da casa',
     'Contato: (47)',
-    'Rua de Teste, 120',
+    'Rua / avenida: Rua de Teste\nNúmero: 120',
     'Portão azul',
     'Recebedor de Teste',
     'Tocar a campainha',
@@ -122,4 +123,30 @@ test('mensagem separa cada montagem, quantidades, dados, taxa e Pix sem marcar p
   const pickup = orderMessage([classic], { ...d, fulfillment: 'pickup', payment: 'card' }, 'TEST');
   assert.ok(!pickup.includes('Rua de Teste'));
   assert.ok(!pickup.includes('Pix Copia e Cola'));
+});
+
+test('cada etapa valida somente os dados que o cliente está preenchendo', () => {
+  const d = { ...details, fulfillment: 'delivery' as const };
+  assert.equal(validateCheckout(d, 3990, 'details'), null);
+  assert.ok(validateCheckout(d, 3990, 'delivery'));
+  assert.equal(validateCheckout(d, 3990, 'payment'), null);
+  assert.ok(validateCheckout(d, 3990));
+});
+test('WhatsApp mantém campos separados por linha e uma linha vazia entre blocos', () => {
+  const d = {
+    ...details,
+    fulfillment: 'delivery' as const,
+    cep: '89201-000',
+    street: 'Rua de Teste',
+    number: '120',
+    neighborhood: 'Centro',
+    city: 'Joinville',
+    state: 'SC',
+  };
+  const text = orderMessage([classic], d, 'TEST');
+  assert.ok(text.includes('Rua / avenida: Rua de Teste\nNúmero: 120'));
+  assert.ok(text.includes('Cidade: Joinville\nEstado: SC\nCEP: 89201-000'));
+  assert.ok(text.includes('\n\n*VALORES*\n'));
+  assert.ok(text.includes('\n\n*PAGAMENTO*\n'));
+  assert.ok(text.includes('Quantidade: 1\nDescrição:'));
 });

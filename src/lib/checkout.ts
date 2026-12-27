@@ -61,28 +61,34 @@ export function checkoutTotals(items: CartItem[], details: CheckoutDetails) {
 }
 export function itemDetails(item: CartItem): string[] {
   const s = item.selection;
-  if (!s) return [item.description];
+  if (!s) return [`Descrição: ${item.description}`];
   return [
     `Pão: ${ingredients[s.bread].name}`,
     `Proteína: ${s.proteinCount}× ${ingredients[s.protein].name}`,
-    `Adicionais: ${
-      extraOrder
-        .filter((id) => s.extras[id] > 0)
-        .map((id) => `${s.extras[id]}× ${ingredients[id].name}`)
-        .join(', ') || 'sem adicionais'
-    }`,
+    ...(() => {
+      const selected = extraOrder.filter((id) => s.extras[id] > 0);
+      return selected.length
+        ? selected.map((id) => `Adicional: ${s.extras[id]}× ${ingredients[id].name}`)
+        : ['Adicionais: sem adicionais'];
+    })(),
     `Molho: ${s.sauce === 'none' ? 'sem molho' : ingredients[s.sauce].name}`,
   ];
 }
-export function validateCheckout(d: CheckoutDetails, total: number): string | null {
-  if (d.name.trim().length < 2) return 'Informe seu nome para identificar o pedido.';
-  if (!/^[1-9][0-9]{9,10}$/.test(digits(d.phone))) return 'Informe um telefone válido com DDD.';
+export function validateCheckout(
+  d: CheckoutDetails,
+  total: number,
+  step: 'details' | 'delivery' | 'payment' | 'all' = 'all',
+): string | null {
+  if (step === 'details' || step === 'all') {
+    if (d.name.trim().length < 2) return 'Informe seu nome para identificar o pedido.';
+    if (!/^[1-9][0-9]{9,10}$/.test(digits(d.phone))) return 'Informe um telefone válido com DDD.';
+  }
   if (
     !['pickup', 'delivery'].includes(d.fulfillment) ||
     !['pix', 'card', 'cash'].includes(d.payment)
   )
     return 'Confira a entrega e o pagamento.';
-  if (d.fulfillment === 'delivery') {
+  if (d.fulfillment === 'delivery' && (step === 'delivery' || step === 'all')) {
     if (digits(d.cep).length !== 8) return 'Informe um CEP com 8 dígitos.';
     if (
       d.street.trim().length < 3 ||
@@ -93,7 +99,7 @@ export function validateCheckout(d: CheckoutDetails, total: number): string | nu
     )
       return 'Complete rua, número, bairro, cidade e estado para a entrega.';
   }
-  if (d.payment === 'cash' && d.changeFor) {
+  if (d.payment === 'cash' && d.changeFor && (step === 'payment' || step === 'all')) {
     const cents = Number(d.changeFor.replace(',', '.')) * 100;
     if (!Number.isFinite(cents) || Math.round(cents) < total)
       return 'O valor para troco precisa ser igual ou maior que o total.';
